@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documents — EHNCOR Staff Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.upload-zone { border: 2.5px dashed var(--blue); border-radius: var(--radius-lg); padding: 3rem 2rem; text-align: center; background: var(--blue-light); cursor: pointer; transition: all 0.2s; margin-bottom: 1.5rem; }
+.upload-zone:hover { background: #dce8ff; border-color: var(--blue-mid); }
+.upload-icon { font-size: 48px; margin-bottom: 1rem; }
+.upload-zone h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px; }
+.upload-zone p { font-size: 13px; color: var(--gray-500); }
+.doc-table-wrap { overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); }
+.doc-row-icon { font-size: 24px; }
+.doc-client-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; background: var(--blue-light); color: var(--blue); font-size: 12px; font-weight: 600; }
+.tabs { display:flex; border-bottom: 2px solid var(--gray-200); margin-bottom:1.5rem; }
+.tab { padding:9px 18px; font-size:14px; font-weight:600; cursor:pointer; color:var(--gray-500); border-bottom:3px solid transparent; margin-bottom:-2px; }
+.tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+.upload-form-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); }
+.upload-form-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--blue-dark); margin-bottom: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">📁 Documents</div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Juan dela Cruz</strong><span>Staff · Documents</span></div>
+    <div class="topbar-avatar">JD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Document Management</div>
+        <div class="page-subtitle">Upload and manage client documents — delivery receipts, invoices, permits, and more</div>
+      </div>
+    </div>
+
+    <div class="grid-stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card blue"><div class="stat-icon">📁</div><div class="stat-label">Total Files</div><div class="stat-value">142</div><div class="stat-sub">Across all clients</div></div>
+      <div class="stat-card yellow"><div class="stat-icon">📤</div><div class="stat-label">Uploaded This Month</div><div class="stat-value">18</div><div class="stat-sub">Mar 2026</div></div>
+      <div class="stat-card" style="border-top-color:#2E7D32"><div class="stat-icon">💾</div><div class="stat-label">Storage Used</div><div class="stat-value">2.4GB</div><div class="stat-sub">of 40GB VPS disk</div></div>
+      <div class="stat-card red"><div class="stat-icon">🗂️</div><div class="stat-label">Clients with Docs</div><div class="stat-value">21</div><div class="stat-sub">of 24 total clients</div></div>
+    </div>
+
+    <!-- Upload form -->
+    <div class="upload-form-card">
+      <h3>📤 Upload Document</h3>
+      <div class="form-row" style="margin-bottom:1rem">
+        <div class="form-group">
+          <label class="form-label">Client Company <span class="req">*</span></label>
+          <select class="form-control">
+            <option value="">— Select client —</option>
+            <option>ABC Corporation</option>
+            <option>XYZ Trading</option>
+            <option>DEF Industries</option>
+            <option>GHI Corporation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Document Type <span class="req">*</span></label>
+          <select class="form-control">
+            <option value="">— Select type —</option>
+            <option>Delivery Receipt</option>
+            <option>Booking Ticket (Excel)</option>
+            <option>Invoice (PDF)</option>
+            <option>Permit / License</option>
+            <option>Contract / Agreement</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:1rem">
+        <div class="form-group">
+          <label class="form-label">Label / File Name <span class="req">*</span></label>
+          <input type="text" class="form-control" placeholder="e.g. Delivery Receipt — EHN-2026-00044">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Related Booking (optional)</label>
+          <select class="form-control">
+            <option value="">— Link to booking —</option>
+            <option>EHN-2026-00048</option>
+            <option>EHN-2026-00047</option>
+            <option>EHN-2026-00046</option>
+          </select>
+        </div>
+      </div>
+      <div class="upload-zone">
+        <div class="upload-icon">📂</div>
+        <h3>Click or drag files here to upload</h3>
+        <p>PDF, XLSX, JPG, PNG supported · Max 20MB per file</p>
+        <button class="btn btn-primary" style="margin-top:1rem">Choose Files</button>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn btn-ghost">Cancel</button>
+        <button class="btn btn-primary">📤 Upload Document</button>
+      </div>
+    </div>
+
+    <!-- Document list -->
+    <div class="tabs">
+      <div class="tab active">All Documents (142)</div>
+      <div class="tab">ABC Corp (38)</div>
+      <div class="tab">XYZ Trading (27)</div>
+      <div class="tab">DEF Industries (22)</div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:1rem">
+      <input type="text" placeholder="🔍 Search documents..." style="flex:1;padding:9px 14px;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-size:14px;font-family:var(--font-body)">
+      <select style="padding:9px 14px;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-size:14px;font-family:var(--font-body)"><option>All Types</option><option>Delivery Receipt</option><option>Invoice</option><option>Booking Ticket</option></select>
+    </div>
+
+    <div class="doc-table-wrap">
+      <table>
+        <thead><tr>
+          <th>File</th><th>Type</th><th>Client</th><th>Booking</th><th>Uploaded By</th><th>Date</th><th>Actions</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><span class="doc-row-icon">📄</span><div><div style="font-weight:600">Delivery Receipt — EHN-00044</div><div style="font-size:12px;color:var(--gray-500)">PDF · 1.2 MB</div></div></div></td>
+            <td><span class="badge badge-blue">Delivery Receipt</span></td>
+            <td><span class="doc-client-chip">ABC Corp</span></td>
+            <td><a href="staff-bookings.html" style="color:var(--blue);font-weight:600;font-size:13px">EHN-2026-00044</a></td>
+            <td>Ana Lopez</td>
+            <td>Mar 10, 2026</td>
+            <td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm">↓ Download</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">Delete</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><span class="doc-row-icon">📊</span><div><div style="font-weight:600">Booking Ticket — EHN-00043</div><div style="font-size:12px;color:var(--gray-500)">XLSX · 42 KB</div></div></div></td>
+            <td><span class="badge badge-green">Booking Ticket</span></td>
+            <td><span class="doc-client-chip">ABC Corp</span></td>
+            <td><a href="staff-bookings.html" style="color:var(--blue);font-weight:600;font-size:13px">EHN-2026-00043</a></td>
+            <td>System (auto)</td>
+            <td>Mar 9, 2026</td>
+            <td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm">↓ Download</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">Delete</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><span class="doc-row-icon">🧾</span><div><div style="font-weight:600">Invoice — INV-2026-00029</div><div style="font-size:12px;color:var(--gray-500)">PDF · 320 KB</div></div></div></td>
+            <td><span class="badge badge-yellow">Invoice</span></td>
+            <td><span class="doc-client-chip" style="background:#E8F5E9;color:#2E7D32">GHI Corp</span></td>
+            <td><span style="color:var(--gray-500);font-size:13px">—</span></td>
+            <td>Juan dela Cruz</td>
+            <td>Mar 5, 2026</td>
+            <td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm">↓ Download</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">Delete</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:10px"><span class="doc-row-icon">📄</span><div><div style="font-weight:600">Delivery Receipt — EHN-00041</div><div style="font-size:12px;color:var(--gray-500)">PDF · 890 KB</div></div></div></td>
+            <td><span class="badge badge-blue">Delivery Receipt</span></td>
+            <td><span class="doc-client-chip" style="background:#FFF3E0;color:#E65100">XYZ Trading</span></td>
+            <td><a href="staff-bookings.html" style="color:var(--blue);font-weight:600;font-size:13px">EHN-2026-00041</a></td>
+            <td>Ana Lopez</td>
+            <td>Mar 4, 2026</td>
+            <td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm">↓ Download</button><button class="btn btn-ghost btn-sm" style="color:var(--red)">Delete</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderPortalNav('documents'); renderPageNav('staff-documents.html');</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Documents — EHNCOR Client Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.client-topbar { background: white; border-bottom: 1px solid var(--gray-200); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); }
+.doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.doc-card { background: white; border-radius: var(--radius-lg); border: 1.5px solid var(--gray-200); padding: 1.25rem; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; display: flex; flex-direction: column; }
+.doc-card:hover { box-shadow: var(--shadow-md); }
+.doc-card-icon { font-size: 36px; margin-bottom: 12px; }
+.doc-card-name { font-weight: 700; font-size: 14px; color: var(--dark); margin-bottom: 4px; }
+.doc-card-meta { font-size: 12px; color: var(--gray-500); line-height: 1.5; flex: 1; }
+.doc-card-footer { margin-top: 12px; display: flex; gap: 6px; }
+.tabs { display:flex; border-bottom: 2px solid var(--gray-200); margin-bottom:1.5rem; }
+.tab { padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; color:var(--gray-500); border-bottom:3px solid transparent; margin-bottom:-2px; }
+.tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+</style>
+</head>
+<body>
+<div class="client-topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-logo-mark" style="width:32px;height:32px;font-size:15px">EF</div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--blue-dark)">EHNCOR</div>
+      <div style="font-size:10px;color:var(--gray-500);letter-spacing:1px;text-transform:uppercase">Client Portal</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Maria Santos</strong><span>ABC Corporation</span></div>
+    <div class="topbar-avatar" style="background:var(--red)">MS</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">My Documents</div>
+        <div class="page-subtitle">ABC Corporation — all documents uploaded by EHNCOR staff</div>
+      </div>
+    </div>
+
+    <div class="grid-stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card blue"><div class="stat-icon">📁</div><div class="stat-label">Total Files</div><div class="stat-value">8</div><div class="stat-sub">All accessible</div></div>
+      <div class="stat-card" style="border-top-color:#2E7D32"><div class="stat-icon">📄</div><div class="stat-label">Delivery Receipts</div><div class="stat-value">4</div><div class="stat-sub"></div></div>
+      <div class="stat-card yellow"><div class="stat-icon">📊</div><div class="stat-label">Booking Tickets</div><div class="stat-value">3</div><div class="stat-sub">Excel format</div></div>
+      <div class="stat-card red"><div class="stat-icon">🧾</div><div class="stat-label">Invoices</div><div class="stat-value">1</div><div class="stat-sub">PDF format</div></div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:1.5rem;align-items:center">
+      <input type="text" placeholder="🔍 Search documents..." style="flex:1;padding:9px 14px;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-size:14px;font-family:var(--font-body)">
+      <select style="padding:9px 14px;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-size:14px;font-family:var(--font-body)"><option>All Types</option><option>Delivery Receipt</option><option>Booking Ticket</option><option>Invoice</option></select>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active">All (8)</div>
+      <div class="tab">Delivery Receipts (4)</div>
+      <div class="tab">Booking Tickets (3)</div>
+      <div class="tab">Invoices (1)</div>
+    </div>
+
+    <div class="doc-grid">
+      <div class="doc-card">
+        <div class="doc-card-icon">📄</div>
+        <div class="doc-card-name">Delivery Receipt — EHN-00044</div>
+        <div class="doc-card-meta">
+          Cebu City → Davao City<br>
+          PDF · 1.2 MB · Uploaded Mar 10, 2026<br>
+          <span class="badge badge-blue" style="margin-top:6px;font-size:11px">Delivery Receipt</span>
+        </div>
+        <div class="doc-card-footer">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center">↓ Download</button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-icon">📊</div>
+        <div class="doc-card-name">Booking Ticket — EHN-00043</div>
+        <div class="doc-card-meta">
+          Mandaue → Leyte<br>
+          XLSX · 42 KB · Uploaded Mar 9, 2026<br>
+          <span class="badge badge-green" style="margin-top:6px;font-size:11px">Booking Ticket</span>
+        </div>
+        <div class="doc-card-footer">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center">↓ Download</button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-icon">🧾</div>
+        <div class="doc-card-name">Invoice — INV-2026-00032</div>
+        <div class="doc-card-meta">
+          March 2026 Billing<br>
+          PDF · 320 KB · Uploaded Mar 5, 2026<br>
+          <span class="badge badge-red" style="margin-top:6px;font-size:11px">⚠️ Overdue</span>
+        </div>
+        <div class="doc-card-footer">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center">↓ Download</button>
+          <a href="billing.html" class="btn btn-danger btn-sm">Pay Now</a>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-icon">📄</div>
+        <div class="doc-card-name">Delivery Receipt — EHN-00041</div>
+        <div class="doc-card-meta">
+          Mandaue → Iloilo City<br>
+          PDF · 890 KB · Uploaded Mar 4, 2026<br>
+          <span class="badge badge-blue" style="margin-top:6px;font-size:11px">Delivery Receipt</span>
+        </div>
+        <div class="doc-card-footer">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center">↓ Download</button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-icon">📊</div>
+        <div class="doc-card-name">Booking Ticket — EHN-00041</div>
+        <div class="doc-card-meta">
+          Mandaue → Iloilo City<br>
+          XLSX · 38 KB · Uploaded Mar 3, 2026<br>
+          <span class="badge badge-green" style="margin-top:6px;font-size:11px">Booking Ticket</span>
+        </div>
+        <div class="doc-card-footer">
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center">↓ Download</button>
+        </div>
+      </div>
+      <div class="doc-card" style="border-style:dashed;background:var(--gray-100);align-items:center;justify-content:center;min-height:160px">
+        <div style="text-align:center;color:var(--gray-500)">
+          <div style="font-size:32px;margin-bottom:8px">📩</div>
+          <div style="font-weight:700;font-size:14px">Need a document?</div>
+          <div style="font-size:12px;margin-top:4px">Contact your EHNCOR coordinator to request specific documents.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderClientNav('documents'); renderPageNav('client-documents.html');</script>
+</body>
+</html>

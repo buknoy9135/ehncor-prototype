@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Management — EHNCOR Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.truck-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1.5px solid var(--gray-200); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: box-shadow 0.2s;
+}
+.truck-card:hover { box-shadow: var(--shadow-md); }
+.truck-card-header {
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--gray-200);
+}
+.truck-card-header.available { background: linear-gradient(135deg, #E8F5E9, #F1F8E9); }
+.truck-card-header.unavailable { background: linear-gradient(135deg, var(--red-light), #fff5f5); }
+.truck-card-header.on-trip { background: linear-gradient(135deg, var(--blue-light), #eef2ff); }
+.truck-name { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--blue-dark); }
+.truck-plate { font-size: 12px; color: var(--gray-500); font-weight: 600; letter-spacing: 1px; }
+.toggle-wrap { display: flex; align-items: center; gap: 8px; }
+.toggle {
+  position: relative; width: 44px; height: 24px;
+  background: var(--gray-300); border-radius: 12px; cursor: pointer;
+  transition: background 0.2s; flex-shrink: 0;
+}
+.toggle.on { background: #2E7D32; }
+.toggle.red { background: var(--red); }
+.toggle::after {
+  content: ''; position: absolute;
+  width: 18px; height: 18px; border-radius: 50%; background: white;
+  top: 3px; left: 3px; transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle.on::after, .toggle.red::after { transform: translateX(20px); }
+.truck-card-body { padding: 14px 16px; }
+.truck-detail-row { display: flex; gap: 6px; margin-bottom: 6px; font-size: 13px; }
+.truck-detail-label { color: var(--gray-500); font-weight: 600; width: 80px; flex-shrink: 0; }
+.truck-card-footer {
+  padding: 10px 16px; border-top: 1px solid var(--gray-200);
+  background: var(--gray-100);
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+.driver-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1.5px solid var(--gray-200); padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: var(--shadow-sm); transition: box-shadow 0.2s;
+}
+.driver-card:hover { box-shadow: var(--shadow-md); }
+.driver-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--blue); display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 800; font-size: 16px; flex-shrink: 0;
+}
+.driver-name { font-weight: 700; font-size: 15px; color: var(--dark); }
+.driver-meta { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+.driver-toggle-wrap { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.tabs { display: flex; border-bottom: 2px solid var(--gray-200); margin-bottom: 1.5rem; }
+.tab { padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--gray-500); border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.filter-bar { display: flex; gap: 10px; margin-bottom: 1.5rem; align-items: center; flex-wrap: wrap; }
+.filter-bar select, .filter-bar input { padding: 8px 12px; border: 1.5px solid var(--gray-300); border-radius: var(--radius); font-size: 13px; background: white; font-family: var(--font-body); }
+.filter-bar input { flex: 1; min-width: 180px; }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">🚛 Fleet Management</div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Juan dela Cruz</strong><span>Staff</span></div>
+    <div class="topbar-avatar">JD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Fleet Management</div>
+        <div class="page-subtitle">Manage trucks and drivers — toggle availability based on dispatch instructions</div>
+      </div>
+      <button class="btn btn-primary">+ Add Truck</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Available Trucks</div>
+        <div class="stat-value">5</div>
+        <div class="stat-sub">Ready to assign</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-icon">🚛</div>
+        <div class="stat-label">On Trip</div>
+        <div class="stat-value">3</div>
+        <div class="stat-sub">Currently deployed</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">🔧</div>
+        <div class="stat-label">Unavailable</div>
+        <div class="stat-value">2</div>
+        <div class="stat-sub">Maintenance / other</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-icon">👤</div>
+        <div class="stat-label">Active Drivers</div>
+        <div class="stat-value">8</div>
+        <div class="stat-sub">6 available today</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active">🚛 Trucks (10)</div>
+      <div class="tab">👤 Drivers (8)</div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <input type="text" placeholder="🔍 Search trucks...">
+      <select><option>All Status</option><option>Available</option><option>On Trip</option><option>Unavailable</option></select>
+      <select><option>All Types</option><option>Wing Van</option><option>Closed Van</option><option>Flatbed</option><option>Dropside</option><option>Reefer</option><option>Boom Truck</option></select>
+      <select><option>All Wheels</option><option>4-Wheeler</option><option>6-Wheeler</option><option>10-Wheeler</option><option>12-Wheeler</option></select>
+    </div>
+
+    <!-- Truck cards -->
+    <div class="fleet-grid">
+
+      <div class="truck-card">
+        <div class="truck-card-header available">
+          <div>
+            <div class="truck-name">Unit 1 — Wing Van</div>
+            <div class="truck-plate">XYZ-123</div>
+          </div>
+          <div class="toggle-wrap">
+            <span class="badge badge-green">Available</span>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+        <div class="truck-card-body">
+          <div class="truck-detail-row"><span class="truck-detail-label">Type</span><span>Wing Van · 40ft</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Wheels</span><span>10-Wheeler</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Capacity</span><span>15,000 kg · 80 CBM</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Year</span><span>2021 Isuzu Giga</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Driver</span><span style="color:var(--gray-500)">— Unassigned</span></div>
+        </div>
+        <div class="truck-card-footer">
+          <button class="btn btn-ghost btn-sm">Edit</button>
+          <button class="btn btn-primary btn-sm">Assign to Booking</button>
+        </div>
+      </div>
+
+      <div class="truck-card">
+        <div class="truck-card-header on-trip">
+          <div>
+            <div class="truck-name">Unit 2 — Closed Van</div>
+            <div class="truck-plate">ABC-456</div>
+          </div>
+          <div class="toggle-wrap">
+            <span class="badge badge-blue">On Trip</span>
+            <div class="toggle on" style="background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="truck-card-body">
+          <div class="truck-detail-row"><span class="truck-detail-label">Type</span><span>Closed Van · 14ft</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Wheels</span><span>6-Wheeler</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Capacity</span><span>5,000 kg · 28 CBM</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Year</span><span>2019 Mitsubishi Fuso</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Driver</span><span style="color:var(--blue);font-weight:600">Pedro Santos</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Trip</span><span style="color:var(--blue)">EHN-2026-00044</span></div>
+        </div>
+        <div class="truck-card-footer">
+          <button class="btn btn-ghost btn-sm">Edit</button>
+          <button class="btn btn-outline btn-sm">View Trip</button>
+        </div>
+      </div>
+
+      <div class="truck-card">
+        <div class="truck-card-header unavailable">
+          <div>
+            <div class="truck-name">Unit 3 — Flatbed</div>
+            <div class="truck-plate">DEF-789</div>
+          </div>
+          <div class="toggle-wrap">
+            <span class="badge badge-red">Unavailable</span>
+            <div class="toggle red"></div>
+          </div>
+        </div>
+        <div class="truck-card-body">
+          <div class="truck-detail-row"><span class="truck-detail-label">Type</span><span>Flatbed · 20ft</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Wheels</span><span>10-Wheeler</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Capacity</span><span>12,000 kg · Open deck</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Year</span><span>2020 Hino 700</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Reason</span><span style="color:var(--red)">🔧 Brake maintenance</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">ETA Back</span><span>March 13, 2026</span></div>
+        </div>
+        <div class="truck-card-footer">
+          <button class="btn btn-ghost btn-sm">Edit</button>
+          <button class="btn btn-danger btn-sm">Mark Available</button>
+        </div>
+      </div>
+
+      <div class="truck-card">
+        <div class="truck-card-header available">
+          <div>
+            <div class="truck-name">Unit 4 — Wing Van</div>
+            <div class="truck-plate">GHI-321</div>
+          </div>
+          <div class="toggle-wrap">
+            <span class="badge badge-green">Available</span>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+        <div class="truck-card-body">
+          <div class="truck-detail-row"><span class="truck-detail-label">Type</span><span>Wing Van · 20ft</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Wheels</span><span>10-Wheeler</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Capacity</span><span>8,000 kg · 45 CBM</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Year</span><span>2022 Isuzu Giga</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Driver</span><span style="color:var(--gray-500)">— Unassigned</span></div>
+        </div>
+        <div class="truck-card-footer">
+          <button class="btn btn-ghost btn-sm">Edit</button>
+          <button class="btn btn-primary btn-sm">Assign to Booking</button>
+        </div>
+      </div>
+
+      <div class="truck-card">
+        <div class="truck-card-header available">
+          <div>
+            <div class="truck-name">Unit 5 — Reefer Van</div>
+            <div class="truck-plate">JKL-654</div>
+          </div>
+          <div class="toggle-wrap">
+            <span class="badge badge-green">Available</span>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+        <div class="truck-card-body">
+          <div class="truck-detail-row"><span class="truck-detail-label">Type</span><span>Reefer Van · 20ft</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Wheels</span><span>6-Wheeler</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Capacity</span><span>5,000 kg · Temp: -18°C</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Year</span><span>2023 Mitsubishi Canter</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Driver</span><span style="color:var(--gray-500)">— Unassigned</span></div>
+        </div>
+        <div class="truck-card-footer">
+          <button class="btn btn-ghost btn-sm">Edit</button>
+          <button class="btn btn-primary btn-sm">Assign to Booking</button>
+        </div>
+      </div>
+
+      <div class="truck-card">
+        <div class="truck-card-header unavailable">
+          <div>
+            <div class="truck-name">Unit 6 — Boom Truck</div>
+            <div class="truck-plate">MNO-987</div>
+          </div>
+          <div class="toggle-wrap">
+            <span class="badge badge-red">Unavailable</span>
+            <div class="toggle red"></div>
+          </div>
+        </div>
+        <div class="truck-card-body">
+          <div class="truck-detail-row"><span class="truck-detail-label">Type</span><span>Boom Truck · 10-Ton Crane</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Wheels</span><span>6-Wheeler</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Capacity</span><span>10,000 kg lift</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Year</span><span>2018 Tadano</span></div>
+          <div class="truck-detail-row"><span class="truck-detail-label">Reason</span><span style="color:var(--red)">📋 LTO renewal</span></div>
+        </div>
+        <div class="truck-card-footer">
+          <button class="btn btn-ghost btn-sm">Edit</button>
+          <button class="btn btn-danger btn-sm">Mark Available</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>renderPortalNav('fleet'); renderPageNav('fleet.html');</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Shipment — EHNCOR Freight Services</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.booking-hero {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.booking-hero::before {
+  content: '📋';
+  position: absolute; font-size: 180px; opacity: 0.05;
+  right: 5%; top: 50%; transform: translateY(-50%);
+}
+.booking-hero h1 {
+  font-family: var(--font-display); font-size: 44px; font-weight: 800;
+  color: white; margin-bottom: 0.5rem;
+}
+.booking-hero p { color: rgba(255,255,255,0.75); font-size: 16px; }
+
+.booking-wrap {
+  max-width: 860px;
+  margin: -2rem auto 3rem;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+.booking-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+.booking-header {
+  background: var(--red);
+  padding: 1rem 2rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.booking-header h2 {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; color: white;
+}
+.booking-body { padding: 2rem; }
+
+.step-indicator {
+  display: flex; gap: 0;
+  margin-bottom: 2rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+.step-item {
+  flex: 1; padding: 10px 16px;
+  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--gray-100); color: var(--gray-500);
+  border-right: 1px solid var(--gray-200);
+}
+.step-item:last-child { border-right: none; }
+.step-item.active { background: var(--blue); color: white; }
+.step-item.done { background: var(--blue-light); color: var(--blue); }
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800;
+  background: rgba(0,0,0,0.15);
+}
+.step-item.active .step-num { background: rgba(255,255,255,0.3); }
+.step-item.done .step-num { background: var(--blue); color: white; }
+
+.form-section { margin-bottom: 1.75rem; }
+.form-section-title {
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  color: var(--blue-dark); margin-bottom: 1rem; padding-bottom: 8px;
+  border-bottom: 2px solid var(--yellow);
+  display: inline-block;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+.info-box {
+  background: var(--blue-light);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 13px;
+  color: var(--blue);
+  margin-bottom: 1.5rem;
+}
+.info-box strong { display: block; margin-bottom: 2px; }
+
+.booking-footer {
+  background: var(--gray-100);
+  padding: 1.25rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--gray-200);
+}
+</style>
+</head>
+<body>
+<nav id="main-nav"></nav>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="booking-hero">
+  <h1>📋 Book a Shipment</h1>
+  <p>Fill in your cargo details below. Our team will contact you to confirm availability and assign a truck.</p>
+</div>
+
+<div class="booking-wrap">
+  <div class="booking-card">
+    <div class="booking-header">
+      <span style="font-size:20px">🚛</span>
+      <h2>Shipment Booking Request Form</h2>
+    </div>
+    <div class="booking-body">
+
+      <div class="info-box">
+        <strong>📌 How Booking Works</strong>
+        Submit your details below. Our team will call you within 24 hours to confirm truck availability and scheduling. A booking reference number will be emailed to you upon confirmation.
+      </div>
+
+      <div class="step-indicator">
+        <div class="step-item active"><div class="step-num">1</div> Contact Info</div>
+        <div class="step-item"><div class="step-num">2</div> Cargo Details</div>
+        <div class="step-item"><div class="step-num">3</div> Route & Schedule</div>
+        <div class="step-item"><div class="step-num">4</div> Review & Submit</div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="form-section">
+        <div class="form-section-title">Contact Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="Juan dela Cruz">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company Name <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="ABC Corporation">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="req">*</span></label>
+            <input type="email" class="form-control" placeholder="juan@abccorp.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number <span class="req">*</span></label>
+            <input type="tel" class="form-control" placeholder="+63 912 345 6789">
+          </div>
+        </div>
+      </div>
+
+      <!-- Cargo -->
+      <div class="form-section">
+        <div class="form-section-title">Cargo Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Cargo Type <span class="req">*</span></label>
+            <select class="form-control">
+              <option value="">Select cargo type...</option>
+              <option>General Merchandise</option>
+              <option>Food & Beverage</option>
+              <option>Industrial Equipment</option>
+              <option>Construction Materials</option>
+              <option>Furniture & Appliances</option>
+              <option>Perishable Goods</option>
+              <option>Chemicals / Hazmat</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Estimated Weight (kg) <span class="req">*</span></label>
+            <input type="number" class="form-control" placeholder="e.g. 2500">
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label">Length (cm)</label>
+            <input type="number" class="form-control" placeholder="Length">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Width (cm)</label>
+            <input type="number" class="form-control" placeholder="Width">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Height (cm)</label>
+            <input type="number" class="form-control" placeholder="Height">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Special Instructions</label>
+          <textarea class="form-control" placeholder="e.g. Fragile items, temperature requirements, loading dock needed..."></textarea>
+        </div>
+      </div>
+
+      <!-- Route -->
+      <div class="form-section">
+        <div class="form-section-title">Route & Schedule</div>
+        <div class="form-group">
+          <label class="form-label">Pickup Address <span class="req">*</span></label>
+          <input type="text" class="form-control" placeholder="Full pickup address including barangay, city, province">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Delivery Address <span class="req">*</span></label>
+          <input type="text" class="form-control" placeholder="Full delivery address including barangay, city, province">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Preferred Date <span class="req">*</span></label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Time <span class="req">*</span></label>
+            <select class="form-control">
+              <option>Morning (6:00 AM - 12:00 PM)</option>
+              <option>Afternoon (12:00 PM - 6:00 PM)</option>
+              <option>Flexible / Any Time</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="booking-footer">
+      <span class="text-muted">All fields marked <span style="color:var(--red)">*</span> are required</span>
+      <div style="display:flex;gap:10px">
+        <a href="index.html" class="btn btn-ghost">Cancel</a>
+        <button class="btn btn-primary">Next: Review Details →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note -->
+  <div style="text-align:center;margin-top:1.5rem;color:var(--gray-500);font-size:13px;">
+    Already have an account? <a href="client-dashboard.html" style="color:var(--blue);font-weight:600">Log in to book faster →</a>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>
+  renderNav('booking');
+  renderPageNav('booking.html');
+</script>
+</body>
+</html>

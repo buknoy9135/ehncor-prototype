@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings — EHNCOR Client Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.client-topbar { background: white; border-bottom: 1px solid var(--gray-200); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); }
+.booking-card-client { background: white; border-radius: var(--radius-lg); border: 1.5px solid var(--gray-200); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 1rem; transition: box-shadow 0.2s; }
+.booking-card-client:hover { box-shadow: var(--shadow-md); }
+.booking-card-header-c { padding: 14px 20px; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.booking-ref-c { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--blue-dark); }
+.booking-card-body-c { padding: 14px 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.booking-info-cell { font-size: 13px; }
+.booking-info-label { font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+.booking-card-footer-c { padding: 10px 20px; background: var(--gray-100); border-top: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; }
+.tabs { display:flex; border-bottom: 2px solid var(--gray-200); margin-bottom:1.5rem; gap:0; }
+.tab { padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; color:var(--gray-500); border-bottom:3px solid transparent; margin-bottom:-2px; }
+.tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+</style>
+</head>
+<body>
+<div class="client-topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-logo-mark" style="width:32px;height:32px;font-size:15px">EF</div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--blue-dark)">EHNCOR</div>
+      <div style="font-size:10px;color:var(--gray-500);letter-spacing:1px;text-transform:uppercase">Client Portal</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Maria Santos</strong><span>ABC Corporation</span></div>
+    <div class="topbar-avatar" style="background:var(--red)">MS</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">My Bookings</div>
+        <div class="page-subtitle">ABC Corporation — all shipment bookings</div>
+      </div>
+      <a href="booking.html" class="btn btn-primary">+ New Booking</a>
+    </div>
+
+    <div class="grid-stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card blue"><div class="stat-icon">📋</div><div class="stat-label">Total Bookings</div><div class="stat-value">24</div><div class="stat-sub">This year</div></div>
+      <div class="stat-card" style="border-top-color:#2E7D32"><div class="stat-icon">🚛</div><div class="stat-label">In Transit</div><div class="stat-value">2</div><div class="stat-sub">Active now</div></div>
+      <div class="stat-card yellow"><div class="stat-icon">⏳</div><div class="stat-label">Pending</div><div class="stat-value">1</div><div class="stat-sub">Awaiting confirmation</div></div>
+      <div class="stat-card" style="border-top-color:var(--gray-300)"><div class="stat-icon">✅</div><div class="stat-label">Completed</div><div class="stat-value">21</div><div class="stat-sub">All delivered</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active">All (24)</div>
+      <div class="tab">Active (3)</div>
+      <div class="tab">Pending (1)</div>
+      <div class="tab">Completed (21)</div>
+      <div class="tab">Cancelled (0)</div>
+    </div>
+
+    <!-- Booking cards -->
+    <div class="booking-card-client">
+      <div class="booking-card-header-c">
+        <div>
+          <div class="booking-ref-c">EHN-2026-00048</div>
+          <div style="font-size:13px;color:var(--gray-500)">Submitted Mar 11, 2026</div>
+        </div>
+        <span class="badge badge-yellow" style="font-size:13px;padding:5px 14px">⏳ Pending Review</span>
+      </div>
+      <div class="booking-card-body-c">
+        <div class="booking-info-cell"><div class="booking-info-label">Route</div><div>Mandaue, Cebu → Davao City</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Cargo</div><div>General Merchandise · 2,500 kg</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Preferred Date</div><div>March 13, 2026 · Morning</div></div>
+      </div>
+      <div class="booking-card-body-c" style="padding-top:0">
+        <div class="booking-info-cell"><div class="booking-info-label">Truck</div><div style="color:var(--gray-500)">— Not yet assigned</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Trip Ticket</div><div style="color:var(--gray-500)">— Not yet assigned</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Reference</div><div style="font-weight:700;color:var(--blue)">EHN-2026-00048</div></div>
+      </div>
+      <div class="booking-card-footer-c">
+        <div class="status-timeline" style="flex:1;margin:0 1rem 0 0">
+          <div class="status-step active"><div class="step-circle" style="font-size:12px">📋</div><div class="step-label">Received</div></div>
+          <div class="status-step"><div class="step-circle" style="font-size:12px">✅</div><div class="step-label">Confirmed</div></div>
+          <div class="status-step"><div class="step-circle" style="font-size:12px">🚛</div><div class="step-label">In Transit</div></div>
+          <div class="status-step"><div class="step-circle" style="font-size:12px">📦</div><div class="step-label">Delivered</div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm">View Details</button>
+      </div>
+    </div>
+
+    <div class="booking-card-client">
+      <div class="booking-card-header-c">
+        <div>
+          <div class="booking-ref-c">EHN-2026-00044</div>
+          <div style="font-size:13px;color:var(--gray-500)">Confirmed Mar 9, 2026</div>
+        </div>
+        <span class="badge badge-blue" style="font-size:13px;padding:5px 14px">🚛 In Transit</span>
+      </div>
+      <div class="booking-card-body-c">
+        <div class="booking-info-cell"><div class="booking-info-label">Route</div><div>Cebu City → Davao City</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Cargo</div><div>General Merchandise · 3,200 kg</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Scheduled Date</div><div>March 11, 2026 · Morning</div></div>
+      </div>
+      <div class="booking-card-body-c" style="padding-top:0">
+        <div class="booking-info-cell"><div class="booking-info-label">Truck</div><div>Unit 2 — Closed Van 14ft</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Trip Ticket</div><div style="font-weight:700">TT-2026-0089</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Est. Delivery</div><div style="font-weight:700;color:#2E7D32">March 12, 2026</div></div>
+      </div>
+      <div class="booking-card-footer-c">
+        <div class="status-timeline" style="flex:1;margin:0 1rem 0 0">
+          <div class="status-step done"><div class="step-circle" style="color:white;font-size:12px">✓</div><div class="step-label">Received</div></div>
+          <div class="status-step done"><div class="step-circle" style="color:white;font-size:12px">✓</div><div class="step-label">Confirmed</div></div>
+          <div class="status-step active"><div class="step-circle" style="font-size:12px">🚛</div><div class="step-label">In Transit</div></div>
+          <div class="status-step"><div class="step-circle" style="font-size:12px">📦</div><div class="step-label">Delivered</div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm">View Details</button>
+      </div>
+    </div>
+
+    <div class="booking-card-client" style="opacity:0.85">
+      <div class="booking-card-header-c">
+        <div>
+          <div class="booking-ref-c">EHN-2026-00041</div>
+          <div style="font-size:13px;color:var(--gray-500)">Completed Mar 7, 2026</div>
+        </div>
+        <span class="badge badge-green" style="font-size:13px;padding:5px 14px">✅ Completed</span>
+      </div>
+      <div class="booking-card-body-c">
+        <div class="booking-info-cell"><div class="booking-info-label">Route</div><div>Mandaue, Cebu → Iloilo City</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Cargo</div><div>Food & Beverage · 1,800 kg</div></div>
+        <div class="booking-info-cell"><div class="booking-info-label">Delivered</div><div style="font-weight:700;color:#2E7D32">March 7, 2026</div></div>
+      </div>
+      <div class="booking-card-footer-c">
+        <div class="status-timeline" style="flex:1;margin:0 1rem 0 0">
+          <div class="status-step done"><div class="step-circle" style="color:white;font-size:12px">✓</div><div class="step-label">Received</div></div>
+          <div class="status-step done"><div class="step-circle" style="color:white;font-size:12px">✓</div><div class="step-label">Confirmed</div></div>
+          <div class="status-step done"><div class="step-circle" style="color:white;font-size:12px">✓</div><div class="step-label">In Transit</div></div>
+          <div class="status-step done"><div class="step-circle" style="color:white;font-size:12px">✓</div><div class="step-label">Delivered</div></div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm">📁 Docs</button>
+          <button class="btn btn-ghost btn-sm">View Details</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderClientNav('bookings'); renderPageNav('client-bookings.html');</script>
+</body>
+</html>

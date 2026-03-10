@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Portal — EHNCOR Freight Services</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.client-sidebar {
+  width: 220px; background: var(--dark); flex-shrink: 0;
+  padding: 1.5rem 0; display: flex; flex-direction: column;
+}
+.client-sidebar .sidebar-link { color: rgba(255,255,255,0.65); }
+.client-sidebar .sidebar-link:hover { background: rgba(255,255,255,0.08); color: white; }
+.client-sidebar .sidebar-link.active { background: var(--red); color: white; }
+.client-topbar { background: white; border-bottom: 1px solid var(--gray-200); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); }
+.welcome-banner {
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+  border-radius: var(--radius-lg); padding: 1.5rem 2rem;
+  margin-bottom: 1.75rem; display: flex; align-items: center; justify-content: space-between;
+  color: white; position: relative; overflow: hidden;
+}
+.welcome-banner::before { content: '🚛'; position: absolute; right: 1.5rem; font-size: 80px; opacity: 0.1; }
+.welcome-banner h2 { font-family: var(--font-display); font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+.welcome-banner p { color: rgba(255,255,255,0.75); font-size: 14px; }
+.booking-status-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1.5px solid var(--gray-200); padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm); margin-bottom: 10px;
+  transition: box-shadow 0.2s;
+}
+.booking-status-card:hover { box-shadow: var(--shadow-md); }
+.booking-status-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.booking-ref { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--blue-dark); }
+.booking-client-meta { font-size: 13px; color: var(--gray-500); margin-top: 2px; }
+.notif-list { display: flex; flex-direction: column; gap: 0; }
+.notif-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); }
+.notif-item:last-child { border-bottom: none; }
+.notif-icon { font-size: 20px; flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.notif-icon.blue { background: var(--blue-light); }
+.notif-icon.green { background: #E8F5E9; }
+.notif-icon.yellow { background: var(--yellow-light); }
+.notif-text { font-size: 13px; line-height: 1.5; }
+.notif-text strong { font-weight: 600; color: var(--dark); }
+.notif-time { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+.notif-item.unread { background: var(--blue-light); margin: 0 -1.5rem; padding: 12px 1.5rem; }
+.doc-list { display: flex; flex-direction: column; gap: 8px; }
+.doc-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--gray-100); border-radius: var(--radius); border: 1px solid var(--gray-200); font-size: 13px; }
+.doc-icon { font-size: 22px; flex-shrink: 0; }
+.doc-name { font-weight: 600; color: var(--dark); }
+.doc-meta { font-size: 11px; color: var(--gray-500); }
+.doc-dl { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="client-topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-logo-mark" style="width:32px;height:32px;font-size:15px">EF</div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--blue-dark)">EHNCOR</div>
+      <div style="font-size:10px;color:var(--gray-500);letter-spacing:1px;text-transform:uppercase">Client Portal</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Maria Santos</strong><span>ABC Corporation</span></div>
+    <div class="topbar-avatar" style="background:var(--red)">MS</div>
+    <a href="index.html" class="btn btn-ghost btn-sm">← Back to Site</a>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <!-- Client Sidebar -->
+  <div class="client-sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-link active"><span class="icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <a href="booking.html" class="sidebar-link"><span class="icon">📋</span> My Bookings</a>
+    </div>
+    <div class="sidebar-section">
+      <a href="quote.html" class="sidebar-link"><span class="icon">💬</span> Request Quote</a>
+    </div>
+    <div class="sidebar-section">
+      <a href="billing.html" class="sidebar-link"><span class="icon">💰</span> Billing <span class="badge-count">1</span></a>
+    </div>
+    <div class="sidebar-section">
+      <a class="sidebar-link"><span class="icon">📁</span> Documents</a>
+    </div>
+    <div class="sidebar-section">
+      <a class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="badge-count">3</span></a>
+    </div>
+    <div class="sidebar-section">
+      <a class="sidebar-link"><span class="icon">👥</span> My Team</a>
+    </div>
+    <div class="sidebar-section" style="margin-top:auto">
+      <a class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+      <a href="index.html" class="sidebar-link"><span class="icon">↩️</span> Log Out</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- Welcome banner -->
+    <div class="welcome-banner">
+      <div>
+        <h2>Welcome back, Maria! 👋</h2>
+        <p>ABC Corporation · 3 active bookings · 1 unpaid invoice</p>
+      </div>
+      <a href="booking.html" class="btn btn-yellow btn-lg">+ New Booking</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-stats" style="margin-bottom:1.75rem">
+      <div class="stat-card blue">
+        <div class="stat-icon">📋</div>
+        <div class="stat-label">Total Bookings</div>
+        <div class="stat-value">24</div>
+        <div class="stat-sub">This year</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#2E7D32">
+        <div class="stat-icon">🚛</div>
+        <div class="stat-label">In Transit</div>
+        <div class="stat-value">2</div>
+        <div class="stat-sub">Active deliveries</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">💰</div>
+        <div class="stat-label">Outstanding</div>
+        <div class="stat-value">₱45K</div>
+        <div class="stat-sub">1 unpaid invoice</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-icon">📁</div>
+        <div class="stat-label">Documents</div>
+        <div class="stat-value">8</div>
+        <div class="stat-sub">Available to download</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:1.5rem;align-items:start">
+      <!-- Active Bookings -->
+      <div>
+        <div class="section-title">🚛 Active Bookings</div>
+
+        <div class="booking-status-card">
+          <div class="booking-status-header">
+            <div>
+              <div class="booking-ref">EHN-2026-00044</div>
+              <div class="booking-client-meta">Cebu City → Davao City · Wing Van 40ft</div>
+            </div>
+            <span class="badge badge-blue">In Transit</span>
+          </div>
+          <div class="status-timeline">
+            <div class="status-step done">
+              <div class="step-circle" style="color:white;font-size:14px">✓</div>
+              <div class="step-label">Received</div>
+            </div>
+            <div class="status-step done">
+              <div class="step-circle" style="color:white;font-size:14px">✓</div>
+              <div class="step-label">Confirmed</div>
+            </div>
+            <div class="status-step active">
+              <div class="step-circle" style="font-size:14px">🚛</div>
+              <div class="step-label">In Transit</div>
+            </div>
+            <div class="status-step">
+              <div class="step-circle" style="font-size:14px">📦</div>
+              <div class="step-label">Delivered</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:8px">Est. delivery: March 12, 2026 · Trip Ticket: TT-2026-0089</div>
+        </div>
+
+        <div class="booking-status-card">
+          <div class="booking-status-header">
+            <div>
+              <div class="booking-ref">EHN-2026-00043</div>
+              <div class="booking-client-meta">Mandaue → Leyte · Closed Van 14ft</div>
+            </div>
+            <span class="badge badge-blue">In Transit</span>
+          </div>
+          <div class="status-timeline">
+            <div class="status-step done">
+              <div class="step-circle" style="color:white;font-size:14px">✓</div>
+              <div class="step-label">Received</div>
+            </div>
+            <div class="status-step done">
+              <div class="step-circle" style="color:white;font-size:14px">✓</div>
+              <div class="step-label">Confirmed</div>
+            </div>
+            <div class="status-step active">
+              <div class="step-circle" style="font-size:14px">🚛</div>
+              <div class="step-label">In Transit</div>
+            </div>
+            <div class="status-step">
+              <div class="step-circle" style="font-size:14px">📦</div>
+              <div class="step-label">Delivered</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:8px">Est. delivery: March 13, 2026 · Trip Ticket: TT-2026-0088</div>
+        </div>
+
+        <div class="booking-status-card">
+          <div class="booking-status-header">
+            <div>
+              <div class="booking-ref">EHN-2026-00048</div>
+              <div class="booking-client-meta">Cebu City → Davao City · TBD</div>
+            </div>
+            <span class="badge badge-yellow">Pending</span>
+          </div>
+          <div class="status-timeline">
+            <div class="status-step active">
+              <div class="step-circle" style="font-size:14px">📋</div>
+              <div class="step-label">Received</div>
+            </div>
+            <div class="status-step">
+              <div class="step-circle" style="font-size:14px">✓</div>
+              <div class="step-label">Confirmed</div>
+            </div>
+            <div class="status-step">
+              <div class="step-circle" style="font-size:14px">🚛</div>
+              <div class="step-label">In Transit</div>
+            </div>
+            <div class="status-step">
+              <div class="step-circle" style="font-size:14px">📦</div>
+              <div class="step-label">Delivered</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:8px">Submitted March 11, 2026 · Awaiting staff confirmation</div>
+        </div>
+      </div>
+
+      <!-- Right col -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <!-- Notifications -->
+        <div class="card">
+          <div class="section-title">🔔 Notifications <span class="badge badge-red" style="margin-left:auto">3 new</span></div>
+          <div class="notif-list">
+            <div class="notif-item unread">
+              <div class="notif-icon blue">📋</div>
+              <div><div class="notif-text"><strong>Booking Received</strong> — EHN-2026-00048 submitted successfully.</div><div class="notif-time">Just now</div></div>
+            </div>
+            <div class="notif-item unread">
+              <div class="notif-icon yellow">💰</div>
+              <div><div class="notif-text"><strong>Invoice Overdue</strong> — INV-2026-00029 is past due date.</div><div class="notif-time">2 hours ago</div></div>
+            </div>
+            <div class="notif-item unread">
+              <div class="notif-icon green">📁</div>
+              <div><div class="notif-text"><strong>New Document</strong> — Delivery receipt uploaded for EHN-2026-00041.</div><div class="notif-time">Yesterday</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon blue">🚛</div>
+              <div><div class="notif-text"><strong>Booking Confirmed</strong> — EHN-2026-00043 assigned truck + driver.</div><div class="notif-time">Mar 10</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Documents -->
+        <div class="card">
+          <div class="section-title">📁 Recent Documents</div>
+          <div class="doc-list">
+            <div class="doc-item">
+              <div class="doc-icon">📄</div>
+              <div><div class="doc-name">Delivery Receipt · EHN-00041</div><div class="doc-meta">PDF · Uploaded Mar 10</div></div>
+              <a href="#" class="btn btn-ghost btn-sm doc-dl">↓</a>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">📊</div>
+              <div><div class="doc-name">Booking Ticket · EHN-00043</div><div class="doc-meta">XLSX · Uploaded Mar 9</div></div>
+              <a href="#" class="btn btn-ghost btn-sm doc-dl">↓</a>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">🧾</div>
+              <div><div class="doc-name">Invoice · INV-2026-00029</div><div class="doc-meta">PDF · Uploaded Mar 5</div></div>
+              <a href="#" class="btn btn-ghost btn-sm doc-dl">↓</a>
+            </div>
+          </div>
+          <div style="margin-top:10px;text-align:right">
+            <a href="#" style="font-size:13px;color:var(--blue);font-weight:600">View all documents →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>renderPageNav('client-dashboard.html');</script>
+</body>
+</html>

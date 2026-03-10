@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Manual Booking — EHNCOR Staff Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.booking-form-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+.form-section { background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); margin-bottom: 1.25rem; overflow: hidden; }
+.form-section-header { padding: 12px 20px; background: var(--gray-100); border-bottom: 1px solid var(--gray-200); }
+.form-section-header h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--blue-dark); }
+.form-section-body { padding: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.phone-in-notice { background: var(--yellow-light); border: 2px solid var(--yellow); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 1.5rem; font-size: 13px; color: var(--yellow-dark); }
+.phone-in-notice strong { display: block; margin-bottom: 2px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">
+    <a href="staff-dashboard.html" style="color:var(--gray-500);font-size:13px">← Dashboard</a>
+    &nbsp;/&nbsp; <strong>New Manual Booking</strong>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Juan dela Cruz</strong><span>Staff</span></div>
+    <div class="topbar-avatar">JD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">➕ New Manual Booking</div>
+        <div class="page-subtitle">Encode a phone-in or walk-in booking on behalf of a client</div>
+      </div>
+    </div>
+
+    <div class="booking-form-layout">
+      <div>
+        <div class="phone-in-notice">
+          <strong>📞 Phone-in / Manual Entry</strong>
+          Use this form when a client books via phone or in person. The system will auto-generate a booking reference number. You can assign the truck, driver, and trip ticket number immediately or after dispatch confirmation.
+        </div>
+
+        <!-- Client -->
+        <div class="form-section">
+          <div class="form-section-header"><h3>👥 Client</h3></div>
+          <div class="form-section-body">
+            <div class="form-group">
+              <label class="form-label">Select Client Company <span class="req">*</span></label>
+              <select class="form-control">
+                <option value="">— Search or select client —</option>
+                <option selected>ABC Corporation</option>
+                <option>XYZ Trading</option>
+                <option>DEF Industries</option>
+                <option>GHI Corporation</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Contact Person <span class="req">*</span></label>
+                <select class="form-control">
+                  <option>Maria Santos</option>
+                  <option>Jose Reyes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Booking Source</label>
+                <select class="form-control">
+                  <option>Phone-in</option>
+                  <option>Walk-in</option>
+                  <option>Email</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cargo -->
+        <div class="form-section">
+          <div class="form-section-header"><h3>📦 Cargo Details</h3></div>
+          <div class="form-section-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Cargo Type <span class="req">*</span></label>
+                <select class="form-control">
+                  <option>General Merchandise</option>
+                  <option>Food & Beverage</option>
+                  <option>Industrial Equipment</option>
+                  <option>Construction Materials</option>
+                  <option>Perishable Goods</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estimated Weight (kg)</label>
+                <input type="number" class="form-control" placeholder="e.g. 2500">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Special Instructions</label>
+              <textarea class="form-control" placeholder="Fragile items, loading requirements, special notes..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route -->
+        <div class="form-section">
+          <div class="form-section-header"><h3>🗺️ Route & Schedule</h3></div>
+          <div class="form-section-body">
+            <div class="form-group">
+              <label class="form-label">Pickup Address <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="Full pickup address">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Delivery Address <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="Full delivery address">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Scheduled Date <span class="req">*</span></label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Time</label>
+                <select class="form-control">
+                  <option>Morning (6AM–12PM)</option>
+                  <option>Afternoon (12PM–6PM)</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assign immediately -->
+        <div class="form-section">
+          <div class="form-section-header"><h3>🚛 Assign Resources (Optional)</h3></div>
+          <div class="form-section-body">
+            <p style="font-size:13px;color:var(--gray-500);margin-bottom:1rem">You can assign now or do it later after dispatch confirmation.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Assign Truck</label>
+                <select class="form-control">
+                  <option value="">— Assign later —</option>
+                  <option>Unit 1 — Wing Van 40ft ✅</option>
+                  <option>Unit 4 — Wing Van 20ft ✅</option>
+                  <option>Unit 5 — Reefer Van ✅</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Assign Driver</label>
+                <select class="form-control">
+                  <option value="">— Assign later —</option>
+                  <option>Pedro Santos ✅</option>
+                  <option>Ramon Cruz ✅</option>
+                  <option>Carlo Reyes ✅</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Trip Ticket Number</label>
+              <input type="text" class="form-control" placeholder="e.g. TT-2026-0090 (enter if already known)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Internal note -->
+        <div class="form-section">
+          <div class="form-section-header"><h3>🔒 Internal Note (Optional)</h3></div>
+          <div class="form-section-body">
+            <textarea class="form-control" placeholder="Add any operational notes for this booking (staff-only, not visible to client)..."></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <a href="staff-dashboard.html" class="btn btn-ghost">Cancel</a>
+          <button class="btn btn-outline">Save as Draft</button>
+          <button class="btn btn-primary">✅ Create Booking</button>
+        </div>
+      </div>
+
+      <!-- Right sidebar -->
+      <div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="section-title" style="font-size:15px">📅 Calendar Check</div>
+          <p style="font-size:13px;color:var(--gray-500);margin-bottom:1rem">Select a date above to see fleet availability.</p>
+          <div style="background:var(--gray-100);border-radius:var(--radius);padding:10px 12px;font-size:13px;color:var(--gray-500);text-align:center">Pick a date to check availability</div>
+        </div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="section-title" style="font-size:15px">⚡ Available Trucks</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="background:#E8F5E9;border-radius:6px;padding:8px 12px;font-size:13px"><div style="font-weight:700">Unit 1 — Wing Van 40ft</div><div style="font-size:11px;color:#2E7D32">🟢 Available</div></div>
+            <div style="background:#E8F5E9;border-radius:6px;padding:8px 12px;font-size:13px"><div style="font-weight:700">Unit 4 — Wing Van 20ft</div><div style="font-size:11px;color:#2E7D32">🟢 Available</div></div>
+            <div style="background:var(--red-light);border-radius:6px;padding:8px 12px;font-size:13px"><div style="font-weight:700">Unit 3 — Flatbed</div><div style="font-size:11px;color:var(--red)">🔴 Maintenance</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="font-size:15px">👤 Available Drivers</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="background:var(--gray-100);border-radius:6px;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between"><span style="font-weight:600">Pedro Santos</span><span class="badge badge-green">Free</span></div>
+            <div style="background:var(--gray-100);border-radius:6px;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between"><span style="font-weight:600">Ramon Cruz</span><span class="badge badge-green">Free</span></div>
+            <div style="background:var(--gray-100);border-radius:6px;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between"><span style="font-weight:600">Carlo Reyes</span><span class="badge badge-blue">On Trip</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderPortalNav('bookings'); renderPageNav('staff-new-booking.html');</script>
+</body>
+</html>

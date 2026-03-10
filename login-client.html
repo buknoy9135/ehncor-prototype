@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Access — EHNCOR Freight Services</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, var(--blue-mid) 100%); min-height: 100vh; display: flex; flex-direction: column; }
+.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.login-card { background: white; border-radius: var(--radius-lg); box-shadow: 0 24px 80px rgba(0,0,0,0.3); width: 100%; max-width: 420px; overflow: hidden; }
+.login-header { background: var(--blue-dark); padding: 2rem; text-align: center; position: relative; overflow: hidden; }
+.login-header::before { content: ''; position: absolute; width: 200px; height: 200px; border-radius: 50%; background: rgba(245,196,0,0.08); top: -60px; right: -60px; }
+.login-logo { width: 56px; height: 56px; background: var(--yellow); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--blue-dark); margin: 0 auto 1rem; }
+.login-header h1 { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: white; margin-bottom: 4px; }
+.login-header p { color: rgba(255,255,255,0.6); font-size: 13px; }
+.login-body { padding: 2rem; }
+.login-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-500); text-align: center; margin-bottom: 1.5rem; }
+.login-divider { display: flex; align-items: center; gap: 12px; margin: 1.25rem 0; }
+.login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: var(--gray-200); }
+.login-divider span { font-size: 12px; color: var(--gray-500); }
+.forgot-link { display: block; text-align: right; font-size: 13px; color: var(--blue); font-weight: 600; margin-top: -8px; margin-bottom: 1.25rem; }
+.login-footer { padding: 1rem 2rem; background: var(--gray-100); border-top: 1px solid var(--gray-200); text-align: center; font-size: 13px; color: var(--gray-500); }
+.login-footer a { color: var(--blue); font-weight: 600; }
+.other-logins { display: flex; flex-direction: column; gap: 8px; margin-top: 1rem; }
+.other-login-btn { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius); border: 1.5px solid var(--gray-200); background: white; font-size: 13px; font-weight: 600; color: var(--gray-700); cursor: pointer; text-decoration: none; transition: all 0.2s; }
+.other-login-btn:hover { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+</style>
+</head>
+<body>
+<div class="page-nav" id="page-nav" style="position:fixed;top:0;width:100%;z-index:200"></div>
+<div class="login-wrap" style="margin-top:36px">
+  <div style="width:100%;max-width:420px">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">EF</div>
+        <h1>Client Portal</h1>
+        <p>EHNCOR Freight Services — Secure Client Access</p>
+      </div>
+      <div class="login-body">
+        <div class="login-label">Sign in to your account</div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" placeholder="you@company.com" value="maria@abccorp.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" placeholder="••••••••" value="password">
+        </div>
+        <a href="#" class="forgot-link">Forgot password?</a>
+        <a href="client-dashboard.html" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px">Sign In →</a>
+        <div class="login-divider"><span>or sign in with magic link</span></div>
+        <button class="btn btn-outline" style="width:100%;justify-content:center">📧 Send Magic Link to Email</button>
+      </div>
+      <div class="login-footer">
+        Don't have an account? <a href="index.html#contact">Contact us</a> to get set up.<br>
+        <span style="font-size:11px;opacity:0.6;margin-top:4px;display:block">Account creation is handled by EHNCOR staff.</span>
+      </div>
+    </div>
+    <div class="other-logins">
+      <a href="login-staff.html" class="other-login-btn" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2)">⚙️ Staff Portal Login</a>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderPageNav('login-client.html');</script>
+</body>
+</html>

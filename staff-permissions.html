@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permissions — EHNCOR Admin</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.perm-table-wrap { overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); }
+.perm-check { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; margin: 0 auto; cursor: pointer; }
+.perm-check.on { background: #E8F5E9; color: #2E7D32; border: 2px solid #2E7D32; }
+.perm-check.off { background: var(--gray-100); color: var(--gray-300); border: 2px solid var(--gray-300); }
+.staff-detail-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 1.25rem; }
+.perm-row-detail { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--gray-200); }
+.perm-row-detail:last-child { border-bottom: none; }
+.perm-toggle-big { position: relative; width: 52px; height: 28px; background: var(--gray-300); border-radius: 14px; cursor: pointer; transition: background 0.2s; flex-shrink: 0; margin-top: 2px; }
+.perm-toggle-big.on { background: #2E7D32; }
+.perm-toggle-big::after { content: ''; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: transform 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.perm-toggle-big.on::after { transform: translateX(24px); }
+.perm-name { font-weight: 700; font-size: 14px; color: var(--dark); }
+.perm-desc { font-size: 12px; color: var(--gray-500); margin-top: 2px; line-height: 1.4; }
+.role-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.add-staff-btn { border: 2px dashed var(--gray-300); border-radius: var(--radius-lg); padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.2s; }
+.add-staff-btn:hover { border-color: var(--blue); background: var(--blue-light); }
+thead th { font-size: 11px !important; }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">🛡️ Staff Permissions — Admin</div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Admin</strong><span>EHNCOR</span></div>
+    <div class="topbar-avatar" style="background:var(--yellow);color:var(--blue-dark)">AD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Staff Permissions</div>
+        <div class="page-subtitle">Control what each staff member can access and do in the portal</div>
+      </div>
+      <button class="btn btn-primary">+ Add Staff Member</button>
+    </div>
+
+    <div style="background:var(--yellow-light);border:1.5px solid var(--yellow);border-radius:var(--radius);padding:12px 16px;margin-bottom:1.5rem;font-size:13px;color:var(--yellow-dark);display:flex;gap:10px;align-items:flex-start">
+      <span style="font-size:18px">👑</span>
+      <div><strong>Admin accounts have full access to all features</strong> and cannot be restricted. Permissions only apply to staff-level accounts. You are logged in as Admin.</div>
+    </div>
+
+    <!-- Permission matrix overview -->
+    <div class="card" style="margin-bottom:1.5rem;padding:0;overflow:hidden">
+      <div style="padding:1rem 1.5rem;border-bottom:1px solid var(--gray-200);display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--blue-dark)">Permission Overview</div>
+        <span class="text-muted">Click a toggle to change permission</span>
+      </div>
+      <div class="perm-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="min-width:160px">Staff Member</th>
+              <th style="text-align:center">Manage<br>Bookings</th>
+              <th style="text-align:center">Manage<br>Fleet</th>
+              <th style="text-align:center">Upload<br>Documents</th>
+              <th style="text-align:center">Manage<br>Clients</th>
+              <th style="text-align:center">Export<br>Excel</th>
+              <th style="text-align:center">Manage<br>Billing</th>
+              <th style="text-align:center">Role</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="width:34px;height:34px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">JD</div>
+                  <div><div style="font-weight:700">Juan dela Cruz</div><div style="font-size:12px;color:var(--gray-500)">juan@ehncor.com</div></div>
+                </div>
+              </td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check off">✗</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><span class="role-badge" style="background:var(--blue-light);color:var(--blue)">⚙️ Staff</span></td>
+              <td><button class="btn btn-ghost btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="width:34px;height:34px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">AL</div>
+                  <div><div style="font-weight:700">Ana Lopez</div><div style="font-size:12px;color:var(--gray-500)">ana@ehncor.com</div></div>
+                </div>
+              </td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check off">✗</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check off">✗</div></td>
+              <td><div class="perm-check off">✗</div></td>
+              <td><span class="role-badge" style="background:var(--blue-light);color:var(--blue)">⚙️ Staff</span></td>
+              <td><button class="btn btn-ghost btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="width:34px;height:34px;border-radius:50%;background:#2E7D32;color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">MR</div>
+                  <div><div style="font-weight:700">Marco Reyes</div><div style="font-size:12px;color:var(--gray-500)">marco@ehncor.com</div></div>
+                </div>
+              </td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check off">✗</div></td>
+              <td><div class="perm-check off">✗</div></td>
+              <td><div class="perm-check on">✓</div></td>
+              <td><div class="perm-check off">✗</div></td>
+              <td><span class="role-badge" style="background:var(--blue-light);color:var(--blue)">⚙️ Staff</span></td>
+              <td><button class="btn btn-ghost btn-sm">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Permission descriptions -->
+    <div class="staff-detail-card">
+      <div class="section-title">🔐 Permission Descriptions</div>
+      <div>
+        <div class="perm-row-detail">
+          <div class="perm-toggle-big on"></div>
+          <div><div class="perm-name">📋 Manage Bookings</div><div class="perm-desc">Create, edit, and update bookings. Assign trucks and drivers. Change booking status. Add internal notes. Enter Trip Ticket numbers. Manually encode phone-in bookings.</div></div>
+        </div>
+        <div class="perm-row-detail">
+          <div class="perm-toggle-big on"></div>
+          <div><div class="perm-name">🚛 Manage Fleet</div><div class="perm-desc">Add and edit trucks and drivers. Toggle availability status and set unavailability reasons. View fleet assignment history.</div></div>
+        </div>
+        <div class="perm-row-detail">
+          <div class="perm-toggle-big on"></div>
+          <div><div class="perm-name">📁 Upload Documents</div><div class="perm-desc">Upload PDF and Excel files to client accounts. Link documents to specific bookings. Manage existing document library.</div></div>
+        </div>
+        <div class="perm-row-detail">
+          <div class="perm-toggle-big off"></div>
+          <div><div class="perm-name">👥 Manage Clients</div><div class="perm-desc">Create new company accounts. Add, edit, or deactivate client portal users. Send magic link invitations.</div></div>
+        </div>
+        <div class="perm-row-detail">
+          <div class="perm-toggle-big on"></div>
+          <div><div class="perm-name">📊 Export Excel</div><div class="perm-desc">Generate Excel booking tickets. Export booking records, fleet status reports, and billing records as spreadsheets.</div></div>
+        </div>
+        <div class="perm-row-detail">
+          <div class="perm-toggle-big off"></div>
+          <div><div class="perm-name">💰 Manage Billing</div><div class="perm-desc">Create and edit invoices. Record payments. View all client billing records and outstanding balances. Access statement of accounts.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderPortalNav('permissions'); renderPageNav('staff-permissions.html');</script>
+</body>
+</html>

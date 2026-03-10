@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Dashboard — EHNCOR Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.activity-list { display: flex; flex-direction: column; gap: 0; }
+.activity-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px; }
+.activity-item:last-child { border-bottom: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-top: 5px; flex-shrink: 0; }
+.activity-dot.red { background: var(--red); }
+.activity-dot.yellow { background: var(--yellow-dark); }
+.activity-dot.green { background: #2E7D32; }
+.activity-time { color: var(--gray-500); font-size: 11px; margin-top: 2px; }
+.booking-row-status { display: flex; align-items: center; gap: 6px; }
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qa-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-radius: var(--radius);
+  border: 1.5px solid var(--gray-200); background: white;
+  cursor: pointer; transition: all 0.2s; font-size: 14px; font-weight: 600;
+  color: var(--dark); text-decoration: none;
+}
+.qa-btn:hover { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+.qa-btn .qa-icon { font-size: 22px; }
+.pending-badge { background: var(--yellow); color: var(--blue-dark); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 10px; margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">⚙️ EHNCOR Staff Portal</div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Juan dela Cruz</strong><span>Staff</span></div>
+    <div class="topbar-avatar">JD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Good morning, Juan 👋</div>
+        <div class="page-subtitle">Tuesday, March 11, 2026 — Here's what needs your attention today.</div>
+      </div>
+      <a href="booking.html" class="btn btn-primary">+ New Manual Booking</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-stats">
+      <div class="stat-card blue">
+        <div class="stat-icon">📋</div>
+        <div class="stat-label">Total Bookings</div>
+        <div class="stat-value">48</div>
+        <div class="stat-sub">↑ 6 this week</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-label">Pending Review</div>
+        <div class="stat-value">3</div>
+        <div class="stat-sub">Needs action today</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#2E7D32">
+        <div class="stat-icon">🚛</div>
+        <div class="stat-label">In Transit</div>
+        <div class="stat-value">7</div>
+        <div class="stat-sub">Active deliveries</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">💬</div>
+        <div class="stat-label">Quote Requests</div>
+        <div class="stat-value">2</div>
+        <div class="stat-sub">Awaiting response</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:1.5rem">
+      <!-- Pending Bookings -->
+      <div class="card">
+        <div class="section-title">⏳ Pending Bookings
+          <span class="badge badge-yellow" style="margin-left:auto">3 pending</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Reference</th><th>Client</th><th>Route</th><th>Date</th><th>Status</th><th></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>EHN-2026-00048</strong></td>
+                <td>ABC Corp</td>
+                <td>Cebu → Davao</td>
+                <td>Mar 13</td>
+                <td><span class="badge badge-yellow">Pending</span></td>
+                <td><a href="#" class="btn btn-primary btn-sm">Review</a></td>
+              </tr>
+              <tr>
+                <td><strong>EHN-2026-00047</strong></td>
+                <td>XYZ Trading</td>
+                <td>Mandaue → Leyte</td>
+                <td>Mar 14</td>
+                <td><span class="badge badge-yellow">Pending</span></td>
+                <td><a href="#" class="btn btn-primary btn-sm">Review</a></td>
+              </tr>
+              <tr>
+                <td><strong>EHN-2026-00046</strong></td>
+                <td>DEF Industries</td>
+                <td>Cebu → Iloilo</td>
+                <td>Mar 15</td>
+                <td><span class="badge badge-orange">Under Review</span></td>
+                <td><a href="#" class="btn btn-ghost btn-sm">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:1rem;text-align:right">
+          <a href="#" style="font-size:13px;color:var(--blue);font-weight:600">View all bookings →</a>
+        </div>
+      </div>
+
+      <!-- Quick Actions + Activity -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem">
+        <div class="card">
+          <div class="section-title">⚡ Quick Actions</div>
+          <div class="quick-actions">
+            <a href="booking.html" class="qa-btn"><span class="qa-icon">📋</span> New Booking<span class="pending-badge">+</span></a>
+            <a href="calendar.html" class="qa-btn"><span class="qa-icon">📅</span> View Calendar</a>
+            <a href="fleet.html" class="qa-btn"><span class="qa-icon">🚛</span> Fleet Status</a>
+            <a href="billing.html" class="qa-btn"><span class="qa-icon">💰</span> Billing<span class="pending-badge">2</span></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">📜 Recent Activity</div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot green"></div>
+              <div><div><strong>EHN-2026-00045</strong> marked as Delivered</div><div class="activity-time">10 min ago · Ana Lopez</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot"></div>
+              <div><div>New booking from <strong>ABC Corp</strong> received</div><div class="activity-time">42 min ago · System</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot yellow"></div>
+              <div><div>Invoice <strong>INV-2026-00032</strong> is overdue</div><div class="activity-time">2 hrs ago · System</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot red"></div>
+              <div><div>Truck <strong>Unit 3</strong> marked unavailable</div><div class="activity-time">3 hrs ago · Juan dela Cruz</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot green"></div>
+              <div><div>Quote responded for <strong>XYZ Trading</strong></div><div class="activity-time">Yesterday · Ana Lopez</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fleet Snapshot -->
+    <div class="card mt-2">
+      <div class="section-title">🚛 Fleet Snapshot</div>
+      <div class="grid-4" style="gap:10px">
+        <div style="background:var(--gray-100);border-radius:var(--radius);padding:12px 14px;border:1px solid var(--gray-200)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:14px">Unit 1 — Wing Van</strong>
+            <span class="badge badge-green">● Available</span>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500)">Plate: XYZ-123 · 10-wheeler · 40ft</div>
+        </div>
+        <div style="background:var(--gray-100);border-radius:var(--radius);padding:12px 14px;border:1px solid var(--gray-200)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:14px">Unit 2 — Closed Van</strong>
+            <span class="badge badge-blue">● On Trip</span>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500)">Plate: ABC-456 · 6-wheeler · 14ft</div>
+        </div>
+        <div style="background:var(--gray-100);border-radius:var(--radius);padding:12px 14px;border:1px solid var(--gray-200)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:14px">Unit 3 — Flatbed</strong>
+            <span class="badge badge-red">● Unavailable</span>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500)">Brake maintenance · Back Thu</div>
+        </div>
+        <div style="background:var(--gray-100);border-radius:var(--radius);padding:12px 14px;border:1px solid var(--gray-200)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:14px">Unit 4 — Wing Van</strong>
+            <span class="badge badge-green">● Available</span>
+          </div>
+          <div style="font-size:12px;color:var(--gray-500)">Plate: DEF-789 · 10-wheeler · 20ft</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;text-align:right">
+        <a href="fleet.html" style="font-size:13px;color:var(--blue);font-weight:600">Manage fleet →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>renderPortalNav('dashboard'); renderPageNav('staff-dashboard.html');</script>
+</body>
+</html>

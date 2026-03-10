@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quote Requests — EHNCOR Staff Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.quote-layout { display: grid; grid-template-columns: 1fr 360px; gap: 1.5rem; align-items: start; }
+.quote-list { display: flex; flex-direction: column; gap: 0; }
+.quote-item { display: flex; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--gray-200); cursor: pointer; transition: background 0.15s; align-items: flex-start; }
+.quote-item:hover { background: var(--gray-100); }
+.quote-item.active { background: var(--blue-light); border-left: 3px solid var(--blue); }
+.quote-item.unread { background: #FFFBEA; }
+.quote-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.quote-icon.public { background: var(--yellow-light); }
+.quote-icon.client { background: var(--blue-light); }
+.quote-meta { font-size: 11px; color: var(--gray-500); }
+.quote-preview { font-size: 13px; color: var(--gray-500); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+.quote-detail-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); overflow: hidden; }
+.quote-detail-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--gray-200); background: var(--gray-100); }
+.quote-detail-body { padding: 1.5rem; }
+.qd-row { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px; }
+.qd-row:last-child { border-bottom: none; }
+.qd-label { font-weight: 600; color: var(--gray-500); width: 110px; flex-shrink: 0; }
+.respond-box { background: var(--blue-light); border: 1.5px solid var(--blue); border-radius: var(--radius-lg); padding: 1.25rem; margin-top: 1rem; }
+.respond-box h4 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--blue-dark); margin-bottom: 1rem; }
+.tabs { display:flex; border-bottom: 2px solid var(--gray-200); margin-bottom:1rem; }
+.tab { padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; color:var(--gray-500); border-bottom:3px solid transparent; margin-bottom:-2px; }
+.tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">💬 Quote Request Inbox</div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Juan dela Cruz</strong><span>Staff</span></div>
+    <div class="topbar-avatar">JD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Quote Request Inbox</div>
+        <div class="page-subtitle">Review and respond to quote requests from clients and the public</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge badge-yellow">2 unread</span>
+      </div>
+    </div>
+
+    <div class="quote-layout">
+      <!-- List -->
+      <div>
+        <div class="tabs">
+          <div class="tab active">All (5)</div>
+          <div class="tab">New (2)</div>
+          <div class="tab">Responded (2)</div>
+          <div class="tab">Converted (1)</div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:10px 16px;background:var(--gray-100);border-bottom:1px solid var(--gray-200)">
+            <input type="text" placeholder="🔍 Search quotes..." style="width:100%;padding:7px 12px;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-size:13px;font-family:var(--font-body)">
+          </div>
+          <div class="quote-list">
+            <div class="quote-item active unread">
+              <div class="quote-icon public">🌐</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-weight:700;font-size:14px">Rodrigo Mendez</div>
+                  <span class="badge badge-yellow" style="font-size:11px;flex-shrink:0">New</span>
+                </div>
+                <div class="quote-meta">Public inquiry · Mar 11, 2026 · 8:45 AM</div>
+                <div class="quote-preview">Cebu to Manila · Wing Van · ~3,000 kg merchandise...</div>
+              </div>
+            </div>
+            <div class="quote-item unread">
+              <div class="quote-icon client">👤</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-weight:700;font-size:14px">XYZ Trading</div>
+                  <span class="badge badge-yellow" style="font-size:11px;flex-shrink:0">New</span>
+                </div>
+                <div class="quote-meta">Client portal · Mar 10, 2026 · 4:20 PM</div>
+                <div class="quote-preview">Monthly contract inquiry — 4 trips/month Cebu–Davao...</div>
+              </div>
+            </div>
+            <div class="quote-item">
+              <div class="quote-icon client">👤</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-weight:700;font-size:14px">DEF Industries</div>
+                  <span class="badge badge-blue" style="font-size:11px;flex-shrink:0">Responded</span>
+                </div>
+                <div class="quote-meta">Client portal · Mar 9, 2026 · 2:15 PM</div>
+                <div class="quote-preview">Flatbed needed for steel beams, 8,000 kg, Cebu...</div>
+              </div>
+            </div>
+            <div class="quote-item">
+              <div class="quote-icon public">🌐</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-weight:700;font-size:14px">Carmen Villareal</div>
+                  <span class="badge badge-blue" style="font-size:11px;flex-shrink:0">Responded</span>
+                </div>
+                <div class="quote-meta">Public inquiry · Mar 8, 2026 · 11:30 AM</div>
+                <div class="quote-preview">Small closed van, Mandaue to Iloilo, approx 1,200 kg...</div>
+              </div>
+            </div>
+            <div class="quote-item">
+              <div class="quote-icon client">👤</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font-weight:700;font-size:14px">GHI Corporation</div>
+                  <span class="badge badge-green" style="font-size:11px;flex-shrink:0">Converted</span>
+                </div>
+                <div class="quote-meta">Client portal · Mar 5, 2026 · 9:00 AM</div>
+                <div class="quote-preview">Became booking EHN-2026-00044</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail -->
+      <div>
+        <div class="quote-detail-card">
+          <div class="quote-detail-header">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--blue-dark)">Rodrigo Mendez</div>
+                <div style="font-size:12px;color:var(--gray-500)">Public Inquiry · Received Mar 11, 2026 at 8:45 AM</div>
+              </div>
+              <span class="badge badge-yellow">New</span>
+            </div>
+          </div>
+          <div class="quote-detail-body">
+            <div class="qd-row"><span class="qd-label">Company</span><span>Mendez General Store</span></div>
+            <div class="qd-row"><span class="qd-label">Email</span><span>rodrigo@mendezstore.com</span></div>
+            <div class="qd-row"><span class="qd-label">Phone</span><span>+63 917 888 1234</span></div>
+            <div class="qd-row"><span class="qd-label">Cargo Type</span><span>General Merchandise</span></div>
+            <div class="qd-row"><span class="qd-label">Est. Weight</span><span>~3,000 kg</span></div>
+            <div class="qd-row"><span class="qd-label">Truck Needed</span><span>Wing Van (not sure of size)</span></div>
+            <div class="qd-row"><span class="qd-label">Pickup</span><span>Mandaue City, Cebu</span></div>
+            <div class="qd-row"><span class="qd-label">Delivery</span><span>Manila (Tondo area)</span></div>
+            <div class="qd-row"><span class="qd-label">Preferred Date</span><span>March 15–18, 2026</span></div>
+            <div style="padding:10px 0;font-size:13px">
+              <div style="font-weight:600;color:var(--gray-500);margin-bottom:4px">Additional Notes</div>
+              <div style="color:var(--dark)">Items are boxed goods for our Manila branch. We may need this regularly — 2x per month if rates are competitive. Please provide breakdown including fuel surcharge.</div>
+            </div>
+            <div class="respond-box">
+              <h4>✉️ Respond to Quote</h4>
+              <div class="form-group">
+                <label class="form-label">Your Response / Rate</label>
+                <textarea class="form-control" placeholder="e.g. Hi Rodrigo, for a Wing Van 40ft trip from Mandaue to Manila, our rate is ₱XX,XXX inclusive of fuel surcharge...">Hi Rodrigo,
+
+Thank you for your inquiry. For a Wing Van 40ft trip from Mandaue City, Cebu to Tondo, Manila, our rate is ₱38,000 inclusive of fuel surcharge and driver's allowance.
+
+For a monthly contract (2 trips/month), we can offer a discounted rate of ₱35,000/trip.
+
+Please let us know if you'd like to proceed.</textarea>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-primary" style="flex:1;justify-content:center">Send Response via Email</button>
+                <a href="staff-new-booking.html" class="btn btn-yellow">Convert to Booking</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderPortalNav('quotes'); renderPageNav('staff-quotes.html');</script>
+</body>
+</html>

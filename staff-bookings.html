@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Detail — EHNCOR Staff Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.detail-layout { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start; }
+.section-box { background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); margin-bottom: 1.25rem; overflow: hidden; }
+.section-box-header { padding: 12px 20px; background: var(--gray-100); border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; }
+.section-box-header h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--blue-dark); }
+.section-box-body { padding: 1.25rem 1.5rem; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.detail-cell { padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
+.detail-cell:nth-last-child(-n+2) { border-bottom: none; }
+.detail-cell-label { font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+.detail-cell-value { font-size: 14px; color: var(--dark); font-weight: 500; }
+.assign-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
+.assign-row:last-child { border-bottom: none; }
+.assign-label { font-size: 13px; font-weight: 600; color: var(--gray-500); width: 80px; flex-shrink: 0; }
+.assign-val { font-size: 14px; font-weight: 600; color: var(--dark); flex: 1; }
+.note-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-200); }
+.note-item:last-child { border-bottom: none; }
+.note-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+.note-content { flex: 1; }
+.note-meta { font-size: 11px; color: var(--gray-500); margin-bottom: 3px; }
+.note-text { font-size: 13px; color: var(--dark); line-height: 1.5; }
+.note-input-wrap { display: flex; gap: 8px; margin-top: 1rem; }
+.audit-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px; position: relative; }
+.audit-item:last-child { border-bottom: none; }
+.audit-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.audit-time { font-size: 11px; color: var(--gray-500); white-space: nowrap; margin-left: auto; flex-shrink: 0; }
+.status-flow { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+.status-btn { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; border: 2px solid; cursor: pointer; transition: all 0.2s; }
+.trip-ticket-box { background: var(--yellow-light); border: 2px dashed var(--yellow-dark); border-radius: var(--radius); padding: 1rem 1.25rem; margin-top: 1rem; }
+.trip-ticket-box label { font-size: 12px; font-weight: 700; color: var(--yellow-dark); text-transform: uppercase; letter-spacing: 0.8px; display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">
+    <a href="staff-dashboard.html" style="color:var(--gray-500);font-size:13px">← Bookings</a>
+    &nbsp;/&nbsp; <strong>EHN-2026-00048</strong>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Juan dela Cruz</strong><span>Staff</span></div>
+    <div class="topbar-avatar">JD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="page-title">EHN-2026-00048</div>
+          <span class="badge badge-yellow" style="font-size:14px;padding:5px 14px">⏳ Pending</span>
+        </div>
+        <div class="page-subtitle">Submitted March 11, 2026 at 9:32 AM · ABC Corporation</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost">Cancel Booking</button>
+        <button class="btn btn-primary">✅ Confirm Booking</button>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <!-- Left column -->
+      <div>
+        <!-- Status flow -->
+        <div class="section-box">
+          <div class="section-box-header">
+            <h3>📍 Booking Status</h3>
+            <span class="text-muted" style="font-size:12px">Update status:</span>
+          </div>
+          <div class="section-box-body">
+            <div class="status-flow">
+              <button class="status-btn" style="border-color:var(--gray-300);color:var(--gray-500)">Pending</button>
+              <button class="status-btn" style="border-color:var(--yellow);color:var(--yellow-dark);background:var(--yellow-light)">Under Review</button>
+              <button class="status-btn" style="border-color:var(--gray-300);color:var(--gray-500)">Confirmed</button>
+              <button class="status-btn" style="border-color:var(--gray-300);color:var(--gray-500)">In Transit</button>
+              <button class="status-btn" style="border-color:var(--gray-300);color:var(--gray-500)">Completed</button>
+            </div>
+            <div class="status-timeline" style="margin-top:1rem">
+              <div class="status-step done"><div class="step-circle" style="color:white;font-size:14px">✓</div><div class="step-label">Received</div></div>
+              <div class="status-step active"><div class="step-circle" style="font-size:14px">👁️</div><div class="step-label">Under Review</div></div>
+              <div class="status-step"><div class="step-circle" style="font-size:14px">✅</div><div class="step-label">Confirmed</div></div>
+              <div class="status-step"><div class="step-circle" style="font-size:14px">🚛</div><div class="step-label">In Transit</div></div>
+              <div class="status-step"><div class="step-circle" style="font-size:14px">📦</div><div class="step-label">Completed</div></div>
+            </div>
+            <div class="trip-ticket-box">
+              <label>🎫 Trip Ticket Number (enter after confirming)</label>
+              <div style="display:flex;gap:8px">
+                <input type="text" class="form-control" placeholder="e.g. TT-2026-0090" style="font-weight:700;letter-spacing:1px">
+                <button class="btn btn-yellow">Save</button>
+              </div>
+              <div style="font-size:11px;color:var(--yellow-dark);margin-top:6px">This matches the physical paper ticket the driver carries.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Details -->
+        <div class="section-box">
+          <div class="section-box-header">
+            <h3>📋 Booking Details</h3>
+            <button class="btn btn-ghost btn-sm">Edit</button>
+          </div>
+          <div class="section-box-body">
+            <div class="detail-grid">
+              <div class="detail-cell">
+                <div class="detail-cell-label">Reference No.</div>
+                <div class="detail-cell-value" style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--blue)">EHN-2026-00048</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Trip Ticket</div>
+                <div class="detail-cell-value" style="color:var(--gray-500)">— Not yet assigned</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Client</div>
+                <div class="detail-cell-value">ABC Corporation</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Submitted By</div>
+                <div class="detail-cell-value">Maria Santos</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Pickup Address</div>
+                <div class="detail-cell-value">Mandaue City, Cebu</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Delivery Address</div>
+                <div class="detail-cell-value">Davao City, Davao del Sur</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Preferred Date</div>
+                <div class="detail-cell-value">March 13, 2026 · Morning</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Source</div>
+                <div class="detail-cell-value"><span class="badge badge-blue">Online</span></div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Cargo Type</div>
+                <div class="detail-cell-value">General Merchandise</div>
+              </div>
+              <div class="detail-cell">
+                <div class="detail-cell-label">Weight</div>
+                <div class="detail-cell-value">2,500 kg</div>
+              </div>
+            </div>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gray-200)">
+              <div class="detail-cell-label">Special Instructions</div>
+              <div style="font-size:14px;color:var(--dark);margin-top:4px">Fragile items — handle with care. Ensure loading dock access at delivery point. Contact Maria 30 min before arrival.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Internal Notes -->
+        <div class="section-box">
+          <div class="section-box-header">
+            <h3>🔒 Internal Notes <span style="font-size:12px;font-weight:400;color:var(--red)">Staff only — never visible to client</span></h3>
+          </div>
+          <div class="section-box-body">
+            <div class="note-item">
+              <div class="note-avatar">JD</div>
+              <div class="note-content">
+                <div class="note-meta">Juan dela Cruz · Mar 11, 2026 at 10:15 AM</div>
+                <div class="note-text">Spoke with dispatch — Unit 1 is free on Mar 13. Tentatively planning to assign Pedro Santos as driver. Awaiting final confirmation from manager.</div>
+              </div>
+            </div>
+            <div class="note-item">
+              <div class="note-avatar" style="background:var(--red)">AL</div>
+              <div class="note-content">
+                <div class="note-meta">Ana Lopez · Mar 11, 2026 at 9:45 AM</div>
+                <div class="note-text">Client called to follow up. Confirmed route is Mandaue → Davao. No hazmat. Standard wing van should be fine.</div>
+              </div>
+            </div>
+            <div class="note-input-wrap">
+              <textarea class="form-control" placeholder="Add an internal note..." style="min-height:70px;flex:1"></textarea>
+              <button class="btn btn-primary" style="align-self:flex-end">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Log -->
+        <div class="section-box">
+          <div class="section-box-header"><h3>📜 Activity Log</h3></div>
+          <div class="section-box-body">
+            <div class="audit-item">
+              <div class="audit-dot" style="background:var(--yellow-dark)"></div>
+              <div><strong>Status changed</strong> to Under Review<div style="font-size:12px;color:var(--gray-500)">By Juan dela Cruz</div></div>
+              <div class="audit-time">10:20 AM</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot" style="background:var(--blue)"></div>
+              <div><strong>Internal note added</strong> by Ana Lopez<div style="font-size:12px;color:var(--gray-500)">Re: route confirmation</div></div>
+              <div class="audit-time">9:45 AM</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot" style="background:#2E7D32"></div>
+              <div><strong>Booking received</strong> via client portal<div style="font-size:12px;color:var(--gray-500)">Submitted by Maria Santos (ABC Corp)</div></div>
+              <div class="audit-time">9:32 AM</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot" style="background:var(--blue)"></div>
+              <div><strong>SMS sent</strong> to Dispatch Manager<div style="font-size:12px;color:var(--gray-500)">Auto-notification: new booking received</div></div>
+              <div class="audit-time">9:32 AM</div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot" style="background:var(--blue)"></div>
+              <div><strong>Email sent</strong> to Staff<div style="font-size:12px;color:var(--gray-500)">Auto-notification: new booking needs review</div></div>
+              <div class="audit-time">9:32 AM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div>
+        <!-- Assign truck & driver -->
+        <div class="section-box">
+          <div class="section-box-header"><h3>🚛 Assign Resources</h3></div>
+          <div class="section-box-body">
+            <div class="assign-row">
+              <div class="assign-label">Truck</div>
+              <div class="assign-val">
+                <select class="form-control" style="padding:7px 10px">
+                  <option>— Select truck —</option>
+                  <option selected>Unit 1 — Wing Van 40ft</option>
+                  <option>Unit 4 — Wing Van 20ft</option>
+                  <option>Unit 5 — Reefer Van</option>
+                </select>
+              </div>
+            </div>
+            <div class="assign-row">
+              <div class="assign-label">Driver</div>
+              <div class="assign-val">
+                <select class="form-control" style="padding:7px 10px">
+                  <option>— Select driver —</option>
+                  <option selected>Pedro Santos</option>
+                  <option>Ramon Cruz</option>
+                  <option>Carlo Reyes</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.75rem">Save Assignment</button>
+          </div>
+        </div>
+
+        <!-- Client info -->
+        <div class="section-box">
+          <div class="section-box-header"><h3>👤 Client</h3></div>
+          <div class="section-box-body" style="padding:1rem 1.25rem">
+            <div style="font-weight:800;font-size:15px;color:var(--blue-dark);margin-bottom:4px">ABC Corporation</div>
+            <div style="font-size:13px;color:var(--gray-500);margin-bottom:10px">Contact: Maria Santos</div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+              <div>📧 maria@abccorp.com</div>
+              <div>📱 +63 912 345 6789</div>
+            </div>
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-200)">
+              <div style="font-size:12px;color:var(--gray-500);margin-bottom:6px">Previous bookings: <strong>23</strong></div>
+              <a href="staff-clients.html" class="btn btn-ghost btn-sm" style="width:100%;justify-content:center">View Client Profile →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="section-box">
+          <div class="section-box-header">
+            <h3>📁 Documents</h3>
+            <button class="btn btn-ghost btn-sm">+ Upload</button>
+          </div>
+          <div class="section-box-body" style="padding:1rem 1.25rem">
+            <div style="color:var(--gray-500);font-size:13px;text-align:center;padding:1rem 0">No documents yet. Upload after confirmation.</div>
+          </div>
+        </div>
+
+        <!-- Excel ticket -->
+        <div class="section-box">
+          <div class="section-box-header"><h3>📊 Booking Ticket</h3></div>
+          <div class="section-box-body" style="padding:1rem 1.25rem">
+            <p style="font-size:13px;color:var(--gray-500);margin-bottom:1rem">Auto-generated upon confirmation. Can also be generated manually.</p>
+            <button class="btn btn-outline" style="width:100%;justify-content:center" disabled>⬇ Generate Excel Ticket</button>
+            <div style="font-size:11px;color:var(--gray-500);text-align:center;margin-top:6px">Available after booking is confirmed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderPortalNav('bookings'); renderPageNav('staff-bookings.html');</script>
+</body>
+</html>

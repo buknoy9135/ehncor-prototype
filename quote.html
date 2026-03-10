@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Quote — EHNCOR Freight Services</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.quote-hero {
+  background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
+  padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden;
+}
+.quote-hero::before { content: '💬'; position: absolute; font-size: 180px; opacity: 0.06; right: 5%; top: 50%; transform: translateY(-50%); }
+.quote-hero h1 { font-family: var(--font-display); font-size: 44px; font-weight: 800; color: white; margin-bottom: 0.5rem; }
+.quote-hero p { color: rgba(255,255,255,0.8); font-size: 16px; }
+.quote-wrap { max-width: 920px; margin: -2rem auto 3rem; padding: 0 1.5rem; position: relative; z-index: 2; }
+.quote-layout { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; }
+.quote-card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--gray-200); }
+.quote-header { background: var(--blue); padding: 1rem 2rem; display: flex; align-items: center; gap: 10px; }
+.quote-header h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: white; }
+.quote-body { padding: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-section-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--blue-dark); margin-bottom: 1rem; padding-bottom: 8px; border-bottom: 2px solid var(--yellow); display: inline-block; }
+.quote-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+.sidebar-widget { background: white; border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); }
+.sidebar-widget h4 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--blue-dark); margin-bottom: 1rem; }
+.truck-list { display: flex; flex-direction: column; gap: 8px; }
+.truck-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius); background: var(--gray-100); font-size: 13px; }
+.truck-item .t-icon { font-size: 20px; }
+.truck-item .t-name { font-weight: 600; color: var(--dark); }
+.truck-item .t-cap { font-size: 12px; color: var(--gray-500); }
+.contact-info { display: flex; flex-direction: column; gap: 10px; }
+.contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.contact-item .c-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.contact-item .c-text strong { display: block; font-weight: 600; color: var(--dark); }
+.contact-item .c-text span { color: var(--gray-500); }
+.quote-footer { background: var(--gray-100); padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--gray-200); }
+</style>
+</head>
+<body>
+<nav id="main-nav"></nav>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="quote-hero">
+  <h1>💬 Request a Quote</h1>
+  <p>Tell us about your cargo and route. We'll get back to you with a competitive rate within 24 hours.</p>
+</div>
+
+<div class="quote-wrap">
+  <div class="quote-layout">
+    <!-- Form -->
+    <div class="quote-card">
+      <div class="quote-header">
+        <span style="font-size:20px">📄</span>
+        <h2>Freight Quote Request</h2>
+      </div>
+      <div class="quote-body">
+        <!-- Contact -->
+        <div class="form-section" style="margin-bottom:1.75rem">
+          <div class="form-section-title">Your Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="Juan dela Cruz">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Name <span class="req">*</span></label>
+              <input type="text" class="form-control" placeholder="ABC Corporation">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address <span class="req">*</span></label>
+              <input type="email" class="form-control" placeholder="juan@abccorp.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number <span class="req">*</span></label>
+              <input type="tel" class="form-control" placeholder="+63 912 345 6789">
+            </div>
+          </div>
+        </div>
+        <!-- Cargo -->
+        <div class="form-section" style="margin-bottom:1.75rem">
+          <div class="form-section-title">Cargo Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Cargo Type <span class="req">*</span></label>
+              <select class="form-control">
+                <option value="">Select cargo type...</option>
+                <option>General Merchandise</option>
+                <option>Food & Beverage</option>
+                <option>Industrial Equipment</option>
+                <option>Construction Materials</option>
+                <option>Perishable Goods</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimated Weight (kg)</label>
+              <input type="number" class="form-control" placeholder="e.g. 3000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Truck Type Needed</label>
+            <select class="form-control">
+              <option value="">Not sure / Let us recommend</option>
+              <option>Wing Van (10ft / 20ft / 40ft)</option>
+              <option>Closed Van (10ft / 14ft)</option>
+              <option>Flatbed</option>
+              <option>Dropside</option>
+              <option>Reefer Van</option>
+              <option>Boom Truck</option>
+            </select>
+          </div>
+        </div>
+        <!-- Route -->
+        <div class="form-section" style="margin-bottom:1.75rem">
+          <div class="form-section-title">Route Information</div>
+          <div class="form-group">
+            <label class="form-label">Pickup Location <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="City / Province">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Location <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="City / Province">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Preferred Date (from)</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Date (to)</label>
+              <input type="date" class="form-control">
+            </div>
+          </div>
+        </div>
+        <!-- Notes -->
+        <div class="form-group">
+          <label class="form-label">Additional Notes</label>
+          <textarea class="form-control" placeholder="Any special requirements, frequency of shipment, loading conditions..."></textarea>
+        </div>
+      </div>
+      <div class="quote-footer">
+        <span class="text-muted">We typically respond within 24 hours.</span>
+        <div style="display:flex;gap:10px">
+          <a href="index.html" class="btn btn-ghost">Cancel</a>
+          <button class="btn btn-danger">Submit Quote Request →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="quote-sidebar">
+      <div class="sidebar-widget">
+        <h4>🚛 Our Fleet</h4>
+        <div class="truck-list">
+          <div class="truck-item"><span class="t-icon">🚛</span><div><div class="t-name">Wing Van</div><div class="t-cap">10ft / 20ft / 40ft</div></div></div>
+          <div class="truck-item"><span class="t-icon">🚐</span><div><div class="t-name">Closed Van</div><div class="t-cap">10ft / 14ft</div></div></div>
+          <div class="truck-item"><span class="t-icon">🚜</span><div><div class="t-name">Flatbed / Dropside</div><div class="t-cap">6-wheeler / 10-wheeler</div></div></div>
+          <div class="truck-item"><span class="t-icon">❄️</span><div><div class="t-name">Reefer Van</div><div class="t-cap">Cold chain capable</div></div></div>
+          <div class="truck-item"><span class="t-icon">🏗️</span><div><div class="t-name">Boom Truck</div><div class="t-cap">For heavy lifts</div></div></div>
+        </div>
+      </div>
+      <div class="sidebar-widget">
+        <h4>📞 Prefer to Call?</h4>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="c-icon">📱</span>
+            <div class="c-text"><strong>Dispatch</strong><span>+63 912 345 6789</span></div>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">📧</span>
+            <div class="c-text"><strong>Email</strong><span>bookings@ehncor.com</span></div>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">🕐</span>
+            <div class="c-text"><strong>Hours</strong><span>Mon–Sat, 7AM–6PM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-widget" style="background:var(--blue-light);border-color:var(--blue)">
+        <h4 style="color:var(--blue)">💡 Already a Client?</h4>
+        <p style="font-size:13px;color:var(--gray-700);margin-bottom:1rem">Log in to your portal to submit quotes and track your bookings faster.</p>
+        <a href="client-dashboard.html" class="btn btn-primary" style="width:100%;justify-content:center">Client Login →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>renderNav('quote'); renderPageNav('quote.html');</script>
+</body>
+</html>

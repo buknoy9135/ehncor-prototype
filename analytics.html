@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard — EHNCOR Admin</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.analytics-card {
+  background: white; border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200); padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.analytics-card.wide { grid-column: span 2; }
+.analytics-card.full { grid-column: span 3; }
+.a-title {
+  font-family: var(--font-display); font-size: 15px; font-weight: 700;
+  color: var(--blue-dark); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.a-title .a-period {
+  margin-left: auto; font-family: var(--font-body); font-size: 12px;
+  font-weight: 600; color: var(--gray-500);
+}
+.big-number { font-family: var(--font-display); font-size: 52px; font-weight: 800; color: var(--blue-dark); line-height: 1; }
+.big-number.red { color: var(--red); }
+.big-number.green { color: #2E7D32; }
+.big-sub { font-size: 13px; color: var(--gray-500); margin-top: 6px; }
+.change-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  margin-top: 8px;
+}
+.change-pill.up { background: #E8F5E9; color: #2E7D32; }
+.change-pill.down { background: var(--red-light); color: var(--red); }
+.overdue-list { display: flex; flex-direction: column; gap: 8px; }
+.overdue-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: var(--radius);
+  background: var(--red-light); border: 1px solid rgba(215,43,43,0.15);
+  font-size: 13px;
+}
+.overdue-item .o-amount { margin-left: auto; font-weight: 800; color: var(--red); font-family: var(--font-display); font-size: 16px; }
+.overdue-item .o-days { font-size: 11px; color: var(--red); }
+.top-client { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px; }
+.top-client:last-child { border-bottom: none; }
+.top-client .rank { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--gray-300); width: 28px; flex-shrink: 0; }
+.top-client .rank.gold { color: var(--yellow-dark); }
+.top-client .rank.silver { color: var(--gray-500); }
+.top-client .rank.bronze { color: #A0522D; }
+.client-bar-wrap { flex: 1; }
+.client-name { font-weight: 600; color: var(--dark); }
+.client-bar { height: 6px; border-radius: 3px; background: var(--blue); margin-top: 4px; }
+.top-client .c-count { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--blue-dark); }
+.activity-timeline { display: flex; flex-direction: column; gap: 0; }
+.at-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); font-size: 13px; position: relative; }
+.at-item:last-child { border-bottom: none; }
+.at-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.at-dot.blue { background: var(--blue-light); }
+.at-dot.green { background: #E8F5E9; }
+.at-dot.yellow { background: var(--yellow-light); }
+.at-dot.red { background: var(--red-light); }
+.at-time { font-size: 11px; color: var(--gray-500); margin-left: auto; white-space: nowrap; flex-shrink: 0; }
+canvas { max-height: 200px; }
+</style>
+</head>
+<body>
+<div class="portal-topbar">
+  <div class="topbar-left">📈 Analytics Dashboard — Admin</div>
+  <div class="topbar-right">
+    <select style="padding:6px 12px;border:1.5px solid var(--gray-300);border-radius:var(--radius);font-size:13px;font-family:var(--font-body)">
+      <option>Last 30 days</option><option>Last 90 days</option><option>This year</option>
+    </select>
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Admin</strong><span>EHNCOR</span></div>
+    <div class="topbar-avatar" style="background:var(--yellow);color:var(--blue-dark)">AD</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Analytics Dashboard</div>
+        <div class="page-subtitle">Business overview — March 2026</div>
+      </div>
+      <button class="btn btn-yellow">📊 Export Report</button>
+    </div>
+
+    <div class="analytics-grid">
+
+      <!-- Total Bookings This Month -->
+      <div class="analytics-card">
+        <div class="a-title">📋 Bookings This Month <span class="a-period">Mar 2026</span></div>
+        <div class="big-number">48</div>
+        <div class="big-sub">Total bookings received</div>
+        <div class="change-pill up">↑ +12% vs last month</div>
+      </div>
+
+      <!-- Outstanding -->
+      <div class="analytics-card">
+        <div class="a-title">💰 Outstanding Invoices <span class="a-period">Current</span></div>
+        <div class="big-number red">₱187.5K</div>
+        <div class="big-sub">Across 5 active clients</div>
+        <div class="change-pill down">⚠️ 2 invoices overdue</div>
+      </div>
+
+      <!-- Fleet Utilization -->
+      <div class="analytics-card">
+        <div class="a-title">🚛 Fleet Utilization <span class="a-period">This week</span></div>
+        <div class="big-number green">72%</div>
+        <div class="big-sub">8 of 10 trucks deployed</div>
+        <div class="change-pill up">↑ +8% vs last week</div>
+      </div>
+
+      <!-- Bookings Over Time - Line Chart -->
+      <div class="analytics-card wide">
+        <div class="a-title">📈 Bookings Over Time <span class="a-period">Last 30 days</span></div>
+        <canvas id="lineChart"></canvas>
+      </div>
+
+      <!-- Bookings by Status - Donut -->
+      <div class="analytics-card">
+        <div class="a-title">🔵 Bookings by Status</div>
+        <canvas id="donutChart"></canvas>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+          <div style="display:flex;align-items:center;gap:5px;font-size:12px"><div style="width:10px;height:10px;border-radius:3px;background:#2E7D32"></div>Confirmed (18)</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:12px"><div style="width:10px;height:10px;border-radius:3px;background:var(--blue)"></div>In Transit (7)</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:12px"><div style="width:10px;height:10px;border-radius:3px;background:var(--yellow-dark)"></div>Pending (3)</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:12px"><div style="width:10px;height:10px;border-radius:3px;background:var(--gray-300)"></div>Completed (20)</div>
+        </div>
+      </div>
+
+      <!-- Overdue Invoices -->
+      <div class="analytics-card">
+        <div class="a-title">⚠️ Overdue Invoices</div>
+        <div class="overdue-list">
+          <div class="overdue-item">
+            <div>
+              <div style="font-weight:700">ABC Corporation</div>
+              <div class="o-days">INV-2026-00032 · 6 days overdue</div>
+            </div>
+            <div class="o-amount">₱25,000</div>
+          </div>
+          <div class="overdue-item">
+            <div>
+              <div style="font-weight:700">XYZ Trading</div>
+              <div class="o-days">INV-2026-00031 · 1 day overdue</div>
+            </div>
+            <div class="o-amount">₱18,500</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:10px 12px;background:var(--yellow-light);border-radius:var(--radius);font-size:12px;color:var(--yellow-dark);font-weight:600;border:1px solid rgba(200,155,0,0.2)">
+          💡 Clients have been notified via email
+        </div>
+      </div>
+
+      <!-- Fleet Utilization Bar Chart -->
+      <div class="analytics-card wide">
+        <div class="a-title">🚛 Fleet Utilization by Truck <span class="a-period">Last 30 days</span></div>
+        <canvas id="barChart"></canvas>
+      </div>
+
+      <!-- Top 5 Clients -->
+      <div class="analytics-card">
+        <div class="a-title">🏆 Top Clients <span class="a-period">This month</span></div>
+        <div>
+          <div class="top-client">
+            <div class="rank gold">1</div>
+            <div class="client-bar-wrap">
+              <div class="client-name">ABC Corporation</div>
+              <div class="client-bar" style="width:100%"></div>
+            </div>
+            <div class="c-count">12</div>
+          </div>
+          <div class="top-client">
+            <div class="rank silver">2</div>
+            <div class="client-bar-wrap">
+              <div class="client-name">XYZ Trading</div>
+              <div class="client-bar" style="width:75%"></div>
+            </div>
+            <div class="c-count">9</div>
+          </div>
+          <div class="top-client">
+            <div class="rank bronze">3</div>
+            <div class="client-bar-wrap">
+              <div class="client-name">DEF Industries</div>
+              <div class="client-bar" style="width:58%"></div>
+            </div>
+            <div class="c-count">7</div>
+          </div>
+          <div class="top-client">
+            <div class="rank">4</div>
+            <div class="client-bar-wrap">
+              <div class="client-name">GHI Corporation</div>
+              <div class="client-bar" style="width:42%"></div>
+            </div>
+            <div class="c-count">5</div>
+          </div>
+          <div class="top-client">
+            <div class="rank">5</div>
+            <div class="client-bar-wrap">
+              <div class="client-name">JKL Company</div>
+              <div class="client-bar" style="width:25%"></div>
+            </div>
+            <div class="c-count">3</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="analytics-card wide">
+        <div class="a-title">🕐 Recent Activity <span class="a-period">Last 10 actions</span></div>
+        <div class="activity-timeline">
+          <div class="at-item">
+            <div class="at-dot green">✅</div>
+            <div><strong>EHN-2026-00045</strong> marked as Delivered by Ana Lopez<div style="color:var(--gray-500);font-size:11px">Cebu → Davao · ABC Corporation</div></div>
+            <div class="at-time">10 min ago</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot blue">📋</div>
+            <div>New booking <strong>EHN-2026-00048</strong> received from ABC Corporation<div style="color:var(--gray-500);font-size:11px">Submitted via client portal</div></div>
+            <div class="at-time">42 min ago</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot yellow">💰</div>
+            <div>Invoice <strong>INV-2026-00032</strong> flagged as overdue<div style="color:var(--gray-500);font-size:11px">ABC Corporation · ₱25,000</div></div>
+            <div class="at-time">2 hrs ago</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot red">🔴</div>
+            <div>Truck <strong>Unit 3 — Flatbed</strong> marked unavailable<div style="color:var(--gray-500);font-size:11px">Brake maintenance · Updated by Juan dela Cruz</div></div>
+            <div class="at-time">3 hrs ago</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot green">💳</div>
+            <div>Payment recorded for <strong>INV-2026-00029</strong><div style="color:var(--gray-500);font-size:11px">GHI Corporation · ₱18,000 via Bank Transfer</div></div>
+            <div class="at-time">Yesterday</div>
+          </div>
+          <div class="at-item">
+            <div class="at-dot blue">🚛</div>
+            <div>Booking <strong>EHN-2026-00043</strong> status updated to In Transit<div style="color:var(--gray-500);font-size:11px">Driver: Pedro Santos · Unit 2</div></div>
+            <div class="at-time">Yesterday</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>
+renderPortalNav('analytics');
+renderPageNav('analytics.html');
+
+// Line chart - Bookings over time
+const lineCtx = document.getElementById('lineChart').getContext('2d');
+new Chart(lineCtx, {
+  type: 'line',
+  data: {
+    labels: ['Feb 10','Feb 13','Feb 16','Feb 19','Feb 22','Feb 25','Feb 28','Mar 3','Mar 6','Mar 9','Mar 11'],
+    datasets: [{
+      label: 'Bookings',
+      data: [3, 5, 4, 7, 6, 8, 5, 9, 7, 10, 8],
+      borderColor: '#1A3A8F',
+      backgroundColor: 'rgba(26,58,143,0.08)',
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: '#1A3A8F',
+      pointRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Donut chart
+const donutCtx = document.getElementById('donutChart').getContext('2d');
+new Chart(donutCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Confirmed', 'In Transit', 'Pending', 'Completed'],
+    datasets: [{
+      data: [18, 7, 3, 20],
+      backgroundColor: ['#2E7D32', '#1A3A8F', '#C49B00', '#D0D4E8'],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true,
+    cutout: '70%',
+    plugins: { legend: { display: false } }
+  }
+});
+
+// Bar chart - Fleet utilization
+const barCtx = document.getElementById('barChart').getContext('2d');
+new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Unit 1\nWing Van', 'Unit 2\nClosed Van', 'Unit 3\nFlatbed', 'Unit 4\nWing Van', 'Unit 5\nReefer', 'Unit 6\nBoom Truck'],
+    datasets: [{
+      label: 'Utilization %',
+      data: [85, 72, 30, 68, 55, 40],
+      backgroundColor: ['#1A3A8F','#1A3A8F','#D72B2B','#1A3A8F','#1A3A8F','#D72B2B'],
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>

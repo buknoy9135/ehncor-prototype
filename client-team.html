@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Team — EHNCOR Client Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.client-topbar { background: white; border-bottom: 1px solid var(--gray-200); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); }
+.team-card { background: white; border-radius: var(--radius-lg); border: 1.5px solid var(--gray-200); padding: 1.5rem; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 1.25rem; }
+.team-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 22px; color: white; flex-shrink: 0; }
+.team-name { font-weight: 800; font-size: 16px; color: var(--dark); }
+.team-email { font-size: 13px; color: var(--gray-500); margin-top: 2px; }
+.team-role { font-size: 12px; font-weight: 600; color: var(--blue); margin-top: 4px; }
+.team-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.last-login { font-size: 11px; color: var(--gray-500); margin-top: 4px; }
+.info-card { background: var(--blue-light); border: 1.5px solid var(--blue); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; gap: 12px; align-items: flex-start; }
+.info-card-icon { font-size: 22px; flex-shrink: 0; }
+.info-card-text { font-size: 13px; color: var(--blue); line-height: 1.5; }
+.info-card-text strong { display: block; font-size: 14px; margin-bottom: 2px; color: var(--blue-dark); }
+</style>
+</head>
+<body>
+<div class="client-topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-logo-mark" style="width:32px;height:32px;font-size:15px">EF</div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--blue-dark)">EHNCOR</div>
+      <div style="font-size:10px;color:var(--gray-500);letter-spacing:1px;text-transform:uppercase">Client Portal</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Maria Santos</strong><span>ABC Corporation</span></div>
+    <div class="topbar-avatar" style="background:var(--red)">MS</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">My Team</div>
+        <div class="page-subtitle">ABC Corporation — portal users who can access your company account</div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-icon">ℹ️</div>
+      <div class="info-card-text">
+        <strong>About Team Access</strong>
+        All users in your team have equal access to your company's bookings, billing, and documents. New users must be set up by EHNCOR staff — contact your coordinator to add or remove team members.
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1rem;max-width:720px">
+
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--red)">MS</div>
+        <div>
+          <div class="team-name">Maria Santos <span style="font-size:12px;background:var(--yellow);color:var(--blue-dark);padding:2px 8px;border-radius:10px;font-weight:700;margin-left:6px">You</span></div>
+          <div class="team-email">maria@abccorp.com</div>
+          <div class="team-role">Portal User · ABC Corporation</div>
+          <div class="last-login">Last login: Today at 9:32 AM</div>
+        </div>
+        <div class="team-actions">
+          <span class="badge badge-green">Active</span>
+          <button class="btn btn-ghost btn-sm">Edit Profile</button>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--blue)">JR</div>
+        <div>
+          <div class="team-name">Jose Reyes</div>
+          <div class="team-email">jose@abccorp.com</div>
+          <div class="team-role">Portal User · ABC Corporation</div>
+          <div class="last-login">Last login: March 9, 2026</div>
+        </div>
+        <div class="team-actions">
+          <span class="badge badge-green">Active</span>
+        </div>
+      </div>
+
+      <!-- Add user placeholder -->
+      <div style="border: 2px dashed var(--gray-300); border-radius: var(--radius-lg); padding: 1.5rem; text-align: center; color: var(--gray-500); background: var(--gray-100);">
+        <div style="font-size: 32px; margin-bottom: 8px">➕</div>
+        <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px">Add a Team Member</div>
+        <div style="font-size: 13px; margin-bottom: 1rem">Contact EHNCOR staff to add additional portal users to your account.</div>
+        <a href="index.html#contact" class="btn btn-outline btn-sm">Contact EHNCOR →</a>
+      </div>
+
+    </div>
+
+    <!-- Account info -->
+    <div class="card" style="margin-top:1.5rem;max-width:720px">
+      <div class="section-title">🏢 Company Account Details</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:14px">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px">Company Name</div>
+          <div style="font-weight:600">ABC Corporation</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px">Primary Contact</div>
+          <div style="font-weight:600">Maria Santos</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px">Email</div>
+          <div>maria@abccorp.com</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px">Phone</div>
+          <div>+63 912 345 6789</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px">Account Status</div>
+          <span class="badge badge-green">Active</span>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px">Portal Users</div>
+          <div>2 of 3 slots used</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-200);font-size:13px;color:var(--gray-500)">
+        To update company information or request changes to your account, contact your EHNCOR coordinator.
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderClientNav('team'); renderPageNav('client-team.html');</script>
+</body>
+</html>

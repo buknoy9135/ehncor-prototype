@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Login — EHNCOR Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background: linear-gradient(135deg, #0D1730 0%, var(--blue-dark) 100%); min-height: 100vh; display: flex; flex-direction: column; }
+.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.login-card { background: white; border-radius: var(--radius-lg); box-shadow: 0 24px 80px rgba(0,0,0,0.4); width: 100%; max-width: 400px; overflow: hidden; }
+.login-header { background: linear-gradient(135deg, #0D1730, var(--blue-dark)); padding: 2rem; text-align: center; }
+.login-logo { width: 56px; height: 56px; background: var(--red); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 1rem; }
+.login-header h1 { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: white; margin-bottom: 4px; }
+.login-header p { color: rgba(255,255,255,0.5); font-size: 12px; letter-spacing: 0.5px; }
+.login-body { padding: 2rem; }
+.security-notice { background: var(--yellow-light); border: 1px solid var(--yellow); border-radius: var(--radius); padding: 10px 14px; font-size: 12px; color: var(--yellow-dark); margin-bottom: 1.5rem; display: flex; gap: 8px; align-items: flex-start; }
+</style>
+</head>
+<body>
+<div class="page-nav" id="page-nav" style="position:fixed;top:0;width:100%;z-index:200"></div>
+<div class="login-wrap" style="margin-top:36px">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">⚙️</div>
+      <h1>Staff Portal</h1>
+      <p>EHNCOR FREIGHT SERVICES · INTERNAL ACCESS</p>
+    </div>
+    <div class="login-body">
+      <div class="security-notice">
+        <span>🔒</span>
+        <span>This portal is for authorized EHNCOR staff only. Unauthorized access is prohibited.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-control" placeholder="staff@ehncor.com" value="juan@ehncor.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" placeholder="••••••••" value="password">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
+          <input type="checkbox" checked> Remember this device
+        </label>
+        <a href="#" style="font-size:13px;color:var(--blue);font-weight:600">Forgot password?</a>
+      </div>
+      <a href="staff-dashboard.html" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;background:var(--dark)">Sign In to Staff Portal →</a>
+      <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--gray-200);text-align:center">
+        <a href="login-admin.html" style="font-size:12px;color:var(--gray-500)">Admin login →</a>
+        &nbsp;·&nbsp;
+        <a href="login-client.html" style="font-size:12px;color:var(--gray-500)">Client login →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderPageNav('login-staff.html');</script>
+</body>
+</html>

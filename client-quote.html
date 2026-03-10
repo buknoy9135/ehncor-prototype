@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Quote — EHNCOR Client Portal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.client-topbar { background: white; border-bottom: 1px solid var(--gray-200); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); }
+.form-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 1.25rem; }
+.form-card-header { padding: 14px 20px; border-bottom: 1px solid var(--gray-200); background: var(--gray-100); }
+.form-card-header h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--blue-dark); }
+.form-card-body { padding: 1.5rem 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.logged-in-notice { background: #E8F5E9; border: 1.5px solid #2E7D32; border-radius: var(--radius); padding: 12px 16px; margin-bottom: 1.5rem; font-size: 13px; color: #2E7D32; display: flex; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="client-topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-logo-mark" style="width:32px;height:32px;font-size:15px">EF</div>
+    <div>
+      <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--blue-dark)">EHNCOR</div>
+      <div style="font-size:10px;color:var(--gray-500);letter-spacing:1px;text-transform:uppercase">Client Portal</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-bell">🔔<div class="bell-dot"></div></div>
+    <div class="topbar-user"><strong>Maria Santos</strong><span>ABC Corporation</span></div>
+    <div class="topbar-avatar" style="background:var(--red)">MS</div>
+  </div>
+</div>
+<div class="page-nav" id="page-nav"></div>
+
+<div class="portal-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main-content">
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Request a Quote</div>
+        <div class="page-subtitle">Submit your cargo details and we'll respond within 24 hours</div>
+      </div>
+    </div>
+
+    <div class="logged-in-notice">
+      <span style="font-size:18px">✅</span>
+      <div><strong>You're logged in as Maria Santos — ABC Corporation.</strong> Your company details are pre-filled. We'll respond to your registered email.</div>
+    </div>
+
+    <div style="max-width:720px">
+      <!-- Pre-filled contact -->
+      <div class="form-card">
+        <div class="form-card-header"><h3>👤 Your Information (Pre-filled)</h3></div>
+        <div class="form-card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" value="Maria Santos" disabled style="background:var(--gray-100)">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input type="text" class="form-control" value="ABC Corporation" disabled style="background:var(--gray-100)">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" value="maria@abccorp.com" disabled style="background:var(--gray-100)">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-control" value="+63 912 345 6789" disabled style="background:var(--gray-100)">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cargo -->
+      <div class="form-card">
+        <div class="form-card-header"><h3>📦 Cargo Details</h3></div>
+        <div class="form-card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Cargo Type <span class="req">*</span></label>
+              <select class="form-control">
+                <option>General Merchandise</option>
+                <option>Food & Beverage</option>
+                <option>Industrial Equipment</option>
+                <option>Construction Materials</option>
+                <option>Perishable Goods</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimated Weight (kg)</label>
+              <input type="number" class="form-control" placeholder="e.g. 2500">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Truck Type Preferred</label>
+            <select class="form-control">
+              <option value="">Not sure — please recommend</option>
+              <option>Wing Van 40ft</option>
+              <option>Wing Van 20ft</option>
+              <option>Closed Van</option>
+              <option>Flatbed</option>
+              <option>Reefer Van</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Frequency</label>
+            <select class="form-control">
+              <option>One-time shipment</option>
+              <option>Weekly regular</option>
+              <option>Bi-weekly</option>
+              <option>Monthly contract</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Route -->
+      <div class="form-card">
+        <div class="form-card-header"><h3>🗺️ Route & Schedule</h3></div>
+        <div class="form-card-body">
+          <div class="form-group">
+            <label class="form-label">Pickup Location <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="City / Province">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Location <span class="req">*</span></label>
+            <input type="text" class="form-control" placeholder="City / Province">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Preferred Date (From)</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Date (To)</label>
+              <input type="date" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Additional Notes</label>
+            <textarea class="form-control" placeholder="Special requirements, loading conditions, or anything else we should know..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <a href="client-dashboard.html" class="btn btn-ghost">Cancel</a>
+        <button class="btn btn-danger">Submit Quote Request →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>renderClientNav('quote'); renderPageNav('client-quote.html');</script>
+</body>
+</html>
